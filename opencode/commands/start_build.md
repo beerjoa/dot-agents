@@ -12,7 +12,7 @@ Superpowers v7.0.0과 @sp-build 지침에 따라 승인된 계획 전체를 실�
 review-package 스크립트를 사용해 계획별 ledger와 파일 기반 보고서를 관리해.
 
 구현은 @sp-worker 또는 @sp-worker-pro, 조사는 @sp-explorer,
-원인 분석은 @sp-debug에 맡겨. 각 역할의 combo/sp-* 모델과
+원인 분석은 @sp-debug에 맡겨. 각 역할의 `magpie/group/sp-*` 모델과
 reasoning effort를 명시하고 실제 라우팅의 지원 여부와 역량을 확인해.
 작업자가 테스트 후 현재 Task만 agent-only 모드로 커밋하게 하고,
 @sp-code-review 한 명이 task-reviewer-prompt.md로 명세와 품질을 모두 검사하게 해.

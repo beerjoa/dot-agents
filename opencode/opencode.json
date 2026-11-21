@@ -42,348 +42,128 @@
         "COMMANDCODE_API_KEY"
       ]
     },
-    "opencodex": {
+    "magpie": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "OpenCodex",
+      "name": "Magpie",
       "options": {
-        "baseURL": "http://127.0.0.1:10100/v1",
-        "apiKey": "{env:OPENCODEX_API_KEY}"
+        "baseURL": "http://127.0.0.1:3425/v1"
       },
       "models": {
-        "anthropic/claude-haiku-5-5": {
-          "name": "claude-haiku-5-5 (anthropic)",
-          "limit": {
-            "context": 350000,
-            "output": 128000
-          }
-        },
-        "anthropic/claude-opus-5-5": {
-          "name": "claude-opus-5-5 (anthropic)",
-          "limit": {
-            "context": 350000,
-            "output": 128000
-          }
-        },
-        "anthropic/claude-sonnet-5-5": {
-          "name": "claude-sonnet-5-5 (anthropic)",
-          "limit": {
-            "context": 350000,
-            "output": 128000
-          }
-        },
-        "combo/default": {
-          "name": "default (combo)",
+        "group/jev-auto": {
+          "name": "jev-auto",
+          "reasoning": true,
           "limit": {
             "context": 350000,
             "output": 32000
+          },
+          "variants": {
+            "high": {
+              "reasoningEffort": "high"
+            }
           }
         },
-        "combo/explorer": {
-          "name": "explorer (combo)",
+        "group/explore": {
+          "name": "explore",
+          "reasoning": true,
           "limit": {
             "context": 350000,
             "output": 64000
+          },
+          "variants": {
+            "high": {
+              "reasoningEffort": "high"
+            }
           }
         },
-        "combo/sp-code-review": {
-          "name": "sp-code-review (combo)",
+        "group/sp-code-review": {
+          "name": "sp-code-review",
+          "reasoning": true,
           "limit": {
             "context": 350000,
             "output": 32000
+          },
+          "variants": {
+            "high": {
+              "reasoningEffort": "high"
+            }
           }
         },
-        "combo/sp-debug": {
-          "name": "sp-debug (combo)",
+        "group/sp-debug": {
+          "name": "sp-debug",
+          "reasoning": true,
           "limit": {
             "context": 350000,
             "output": 32000
+          },
+          "variants": {
+            "high": {
+              "reasoningEffort": "high"
+            }
           }
         },
-        "combo/sp-explorer": {
-          "name": "sp-explorer (combo)",
+        "group/sp-explorer": {
+          "name": "sp-explorer",
+          "reasoning": true,
           "limit": {
             "context": 350000,
             "output": 64000
+          },
+          "variants": {
+            "high": {
+              "reasoningEffort": "high"
+            }
           }
         },
-        "combo/sp-spec-review": {
-          "name": "sp-spec-review (combo)",
+        "group/sp-spec-review": {
+          "name": "sp-spec-review",
+          "reasoning": true,
           "limit": {
             "context": 350000,
             "output": 32000
+          },
+          "variants": {
+            "high": {
+              "reasoningEffort": "high"
+            }
           }
         },
-        "combo/sp-worker": {
-          "name": "sp-worker (combo)",
+        "group/sp-worker": {
+          "name": "sp-worker",
+          "reasoning": true,
           "limit": {
             "context": 350000,
             "output": 64000
+          },
+          "variants": {
+            "high": {
+              "reasoningEffort": "high"
+            }
           }
         },
-        "combo/sp-worker-pro": {
-          "name": "sp-worker-pro (combo)",
+        "group/sp-worker-pro": {
+          "name": "sp-worker-pro",
+          "reasoning": true,
           "limit": {
             "context": 350000,
             "output": 65536
+          },
+          "variants": {
+            "high": {
+              "reasoningEffort": "high"
+            }
           }
         },
-        "combo/worker": {
-          "name": "worker (combo)",
+        "group/worker": {
+          "name": "worker",
+          "reasoning": true,
           "limit": {
             "context": 350000,
             "output": 64000
-          }
-        },
-        "google-antigravity/claude-sonnet-5-5": {
-          "name": "claude-sonnet-5-5 (google-antigravity)",
-          "limit": {
-            "context": 350000,
-            "output": 32000
-          }
-        },
-        "google-antigravity/gemini-3.8-flash": {
-          "name": "gemini-3.8-flash (google-antigravity)",
-          "limit": {
-            "context": 350000,
-            "output": 65536
-          }
-        },
-        "google-antigravity/gemini-4-argon": {
-          "name": "gemini-4-argon (google-antigravity)",
-          "limit": {
-            "context": 350000,
-            "output": 65536
-          }
-        },
-        "gpt-6-luna": {
-          "name": "gpt-6-luna (native)",
-          "limit": {
-            "context": 350000,
-            "output": 128000
-          }
-        },
-        "gpt-6.1-sol": {
-          "name": "gpt-6.1-sol (native)",
-          "limit": {
-            "context": 350000,
-            "output": 128000
-          }
-        },
-        "opencode-go/beam-free": {
-          "name": "beam-free (opencode-go)",
-          "limit": {
-            "context": 350000,
-            "output": 131072
-          }
-        },
-        "opencode-go/deepseek-v4.1-flash": {
-          "name": "deepseek-v4.1-flash (opencode-go)",
-          "limit": {
-            "context": 350000,
-            "output": 350000
-          }
-        },
-        "opencode-go/gemini-4-argon-contributor": {
-          "name": "gemini-4-argon-contributor (opencode-go)",
-          "limit": {
-            "context": 350000,
-            "output": 65536
-          }
-        },
-        "opencode-go/glm-5.3-flash": {
-          "name": "glm-5.3-flash (opencode-go)",
-          "limit": {
-            "context": 350000,
-            "output": 131072
-          }
-        },
-        "opencode-go/longcat-2.5-preview-free": {
-          "name": "longcat-2.5-preview-free (opencode-go)",
-          "limit": {
-            "context": 350000,
-            "output": 131072
-          }
-        },
-        "opencode-go/mimo-v2.6-pro": {
-          "name": "mimo-v2.6-pro (opencode-go)",
-          "limit": {
-            "context": 350000,
-            "output": 131072
-          }
-        },
-        "opencode-go/muse-spark-1.3-contributor": {
-          "name": "muse-spark-1.3-contributor (opencode-go)",
-          "limit": {
-            "context": 350000,
-            "output": 131072
-          }
-        },
-        "opencode-go/ox-alpha-free": {
-          "name": "ox-alpha-free (opencode-go)",
-          "limit": {
-            "context": 350000,
-            "output": 131072
-          }
-        },
-        "opencode-go/step-5-preview": {
-          "name": "step-5-preview (opencode-go)",
-          "limit": {
-            "context": 350000,
-            "output": 64000
-          }
-        },
-        "xai/grok-composer-2.5-fast": {
-          "name": "grok-composer-2.5-fast (xai)",
-          "limit": {
-            "context": 350000,
-            "output": 64000
-          }
-        },
-        "gpt-6-astra": {
-          "name": "gpt-6-astra (native)",
-          "limit": {
-            "context": 350000,
-            "output": 128000
-          }
-        },
-        "gpt-6-astra--fast": {
-          "name": "gpt-6-astra Fast (native)",
-          "limit": {
-            "context": 350000,
-            "output": 128000
-          }
-        },
-        "gpt-6-luna--fast": {
-          "name": "gpt-6-luna Fast (native)",
-          "limit": {
-            "context": 350000,
-            "output": 128000
-          }
-        },
-        "gpt-6.1-sol--fast": {
-          "name": "gpt-6.1-sol Fast (native)",
-          "limit": {
-            "context": 350000,
-            "output": 128000
-          }
-        },
-        "opencode-zen/beam-free": {
-          "name": "beam-free (opencode-zen)",
-          "limit": {
-            "context": 350000,
-            "output": 32000
-          }
-        },
-        "opencode-zen/big-pickle": {
-          "name": "big-pickle (opencode-zen)",
-          "limit": {
-            "context": 350000,
-            "output": 32000
-          }
-        },
-        "opencode-zen/deepseek-v4.1-flash-free": {
-          "name": "deepseek-v4.1-flash-free (opencode-zen)",
-          "limit": {
-            "context": 350000,
-            "output": 32000
-          }
-        },
-        "opencode-zen/glm-5.3-flash-free": {
-          "name": "glm-5.3-flash-free (opencode-zen)",
-          "limit": {
-            "context": 350000,
-            "output": 32000
-          }
-        },
-        "opencode-zen/jev-1.13-free": {
-          "name": "jev-1.13-free (opencode-zen)",
-          "limit": {
-            "context": 350000,
-            "output": 32000
-          }
-        },
-        "opencode-zen/mimo-v2.6-flash-free": {
-          "name": "mimo-v2.6-flash-free (opencode-zen)",
-          "limit": {
-            "context": 350000,
-            "output": 32000
-          }
-        },
-        "opencode-zen/muse-wonder-1.0": {
-          "name": "muse-wonder-1.0 (opencode-zen)",
-          "limit": {
-            "context": 350000,
-            "output": 32000
-          }
-        },
-        "opencode-zen/nemotron-3.5-lightning-free": {
-          "name": "nemotron-3.5-lightning-free (opencode-zen)",
-          "limit": {
-            "context": 350000,
-            "output": 32000
-          }
-        },
-        "opencode-zen/nemotron-3.5-super-vl-free": {
-          "name": "nemotron-3.5-super-vl-free (opencode-zen)",
-          "limit": {
-            "context": 350000,
-            "output": 32000
-          }
-        },
-        "xai/grok-4.7": {
-          "name": "grok-4.7 (xai)",
-          "limit": {
-            "context": 256000,
-            "output": 256000
-          }
-        },
-        "xai/grok-4.7--fast": {
-          "name": "grok-4.7 Fast (xai)",
-          "limit": {
-            "context": 256000,
-            "output": 256000
-          }
-        },
-        "xai/grok-composer-2.5-fast--fast": {
-          "name": "grok-composer-2.5-fast Fast (xai)",
-          "limit": {
-            "context": 350000,
-            "output": 64000
-          }
-        },
-        "google-antigravity/claude-opus-4-6-thinking": {
-          "name": "claude-opus-4-6-thinking (google-antigravity)",
-          "limit": {
-            "context": 250000,
-            "output": 32000
-          }
-        },
-        "google-antigravity/claude-sonnet-4-6": {
-          "name": "claude-sonnet-4-6 (google-antigravity)",
-          "limit": {
-            "context": 250000,
-            "output": 32000
-          }
-        },
-        "opencode-go/kimi-k3.1-pro": {
-          "name": "kimi-k3.1-pro (opencode-go)",
-          "limit": {
-            "context": 350000,
-            "output": 32000
-          }
-        },
-        "opencode-go/minimax-m3.1-flash": {
-          "name": "minimax-m3.1-flash (opencode-go)",
-          "limit": {
-            "context": 350000,
-            "output": 32000
-          }
-        },
-        "opencode-zen/flint-40b-free": {
-          "name": "flint-40b-free (opencode-zen)",
-          "limit": {
-            "context": 350000,
-            "output": 32000
+          },
+          "variants": {
+            "high": {
+              "reasoningEffort": "high"
+            }
           }
         }
       }

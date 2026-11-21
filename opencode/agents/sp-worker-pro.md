@@ -1,7 +1,7 @@
 ---
 description: High-capability Superpowers implementation worker for difficult cross-module, concurrency, migration, security, and architecture-sensitive tasks.
 mode: subagent
-model: combo/sp-worker-pro
+model: magpie/group/sp-worker-pro
 reasoningEffort: high
 variant: high
 temperature: 0.1

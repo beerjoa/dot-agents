@@ -35,4 +35,4 @@ When the controller supplies a report-file path, write the full report there: ch
 
 Return under 15 lines: `Status: DONE | DONE_WITH_CONCERNS | NEEDS_CONTEXT | BLOCKED`, commit IDs if any, one-line test result, concerns, and the report path if supplied. Put missing context or blockers in the response itself. Escalate uncertain scope or architecture; do not silently guess or retry without changed context.
 
-This agent runs on Magpie routing group `group/sp-worker` from its frontmatter, not the parent session's route. Do not change provider settings or use Codex-only `combo/*` model IDs. Use the tools and permissions granted by the parent session; do not bypass permission checks.
+This agent runs on Magpie routing group `group/sp-worker` from its frontmatter, not the parent session's route. Do not change provider settings. Use the tools and permissions granted by the parent session; do not bypass permission checks.

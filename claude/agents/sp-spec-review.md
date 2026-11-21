@@ -45,4 +45,4 @@ For every failure include:
 
 Do not edit files. Do not commit. Do not dispatch subagents or mutate branch state. Report requirements you cannot verify as explicit gaps. Shell tools are unavailable: request any required command output from the controller rather than claiming it was verified.
 
-This agent runs on Magpie routing group `group/sp-spec-review` from its frontmatter, not the parent session's route. Do not change provider settings or use Codex-only `combo/*` model IDs.
+This agent runs on Magpie routing group `group/sp-spec-review` from its frontmatter, not the parent session's route. Do not change provider settings.

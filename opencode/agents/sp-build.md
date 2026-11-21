@@ -59,7 +59,7 @@ Never dispatch implementation workers in parallel or let children spawn reviewer
 
 Use `sp-worker` for bounded work, `sp-worker-pro` for complex work, `sp-debug`
 for demonstrated investigation needs, and `sp-explorer` for bounded discovery.
-Dispatch with the role's explicit OpenCodex combo and reasoning effort. A combo
+Dispatch with the role's explicit `magpie/group/sp-*` model and reasoning effort. A group
 name is not proof of model capability: verify the actual route for escalations
 and final review, and report unavailable/incompatible routing instead of silently
 inheriting the controller's model.
@@ -107,7 +107,7 @@ review is clean or residuals are parked with rulings at the cap.
 
 Run the plan's integration verification and dispatch one final `sp-code-review`
 with `requesting-code-review/code-reviewer.md`, the branch-base..HEAD package,
-global constraints, and all deferred/parked ledger entries. Verify the combo's
+global constraints, and all deferred/parked ledger entries. Verify the group's
 route is suitable for the whole-branch review. If findings remain, dispatch one
 fix worker with the complete list, then one scoped re-review. Adjudicate residuals
 and report them; do not launch repeated final fix waves or empty final commits.

@@ -40,8 +40,6 @@ agents.bak/
 *.pid
 *.sock
 
-# OpenCodex: only explicitly reviewed public files are allowed
+# Keep local and legacy provider data out of Git
 /.opencodex/
-/opencodex/*
-!/opencodex/README.md
-!/opencodex/config.public.json
+/opencodex/

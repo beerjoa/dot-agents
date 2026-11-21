@@ -1,7 +1,7 @@
 ---
 description: Independent Superpowers specification-compliance reviewer. Checks implementations and plans strictly against approved requirements without reviewing style first.
 mode: subagent
-model: combo/sp-spec-review
+model: magpie/group/sp-spec-review
 reasoningEffort: high
 variant: high
 temperature: 0.0

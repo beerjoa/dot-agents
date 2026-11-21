@@ -1,6 +1,6 @@
 name = "sp_explorer"
 description = "Fast read-only repository explorer for locating files, tracing symbols, validating plan assumptions, and returning concise evidence."
-model = "combo/sp-explorer"
+model = "group/sp-explorer"
 model_reasoning_effort = "high"
 sandbox_mode = "read-only"
 nickname_candidates = ["Explorer-Alpha", "Explorer-Beta", "Explorer-Gamma"]

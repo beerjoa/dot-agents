@@ -41,9 +41,9 @@ ledger 첫 줄은 `# SDD ledger — plan: <plan file path>`로 하고, 재개 �
 식별자와 커밋을 대조한다. 완료 Task를 다시 실행하거나 다른 계획의 기록을
 덮어쓰지 마라. Task/인터페이스 충돌 사전 점검 표와 spec 기준 Ruling을 기록한다.
 
-각 역할의 `combo/sp-*`와 reasoning effort를 명시해 dispatch한다. 실제 도구와
-spawn allowlist에서 combo 지원을 확인하고 부모 모델을 묵시적으로 상속하지 마라.
-V1/V2에 맞는 follow-up과 lifecycle 도구를 사용한다. combo 이름만으로 성능을
+각 역할의 Magpie `group/sp-*`와 reasoning effort를 명시해 dispatch한다. 실제 도구와
+spawn allowlist에서 해당 그룹을 지원하는지 확인하고 부모 모델을 묵시적으로 상속하지 마라.
+V1/V2에 맞는 follow-up과 lifecycle 도구를 사용한다. 그룹 이름만으로 성능을
 단정하지 말고 수정 루프 승격과 최종 리뷰에서는 실제 라우팅의 역량을 확인한다.
 dispatch 도구가 fork_turns를 지원하면 `fork_turns: "none"`으로 격리된
 맥락을 사용하고, 작업자에게 부모 세션 이력을 상속시키지 마라.

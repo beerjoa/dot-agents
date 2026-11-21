@@ -7,7 +7,7 @@
 ## [신규 PC 설치와 안전한 병합](./docs/SETUP.md)
 
 설정을 적용하는 에이전트는 이 가이드부터 확인하세요. 백업·선택적 병합,
-provider 로그인과 환경변수, 기기별 advisor 동의, OpenCode native free 모델,
+provider 로그인과 환경변수, OpenCode native free 모델,
 설치 후 검증과 인계 절차를 정리했습니다.
 
 ## [OpenCode 설정](./opencode/opencode.json)
@@ -15,7 +15,7 @@ provider 로그인과 환경변수, 기기별 advisor 동의, OpenCode native fr
 개인정보를 제거한 `opencode.json`에는 다음 내용이 포함되어 있습니다.
 
 - **플러그인 및 MCP** — 플러그인과 MCP 서버 설정
-- **Provider** — `commandcode`와 `opencodex` 설정
+- **Provider** — `commandcode`와 `magpie` 설정
 - **모델** — 모델 한도 및 런타임 환경설정
 - **인증정보** — 민감한 값을 위한 환경변수 참조
 
@@ -23,11 +23,11 @@ provider 로그인과 환경변수, 기기별 advisor 동의, OpenCode native fr
 
 `codex/`에는 공개 가능한 사용자 수준 설정 일부인 `config.toml`,
 `keybindings.json`, `AGENTS.md`, 참조 파일 `RTK.md`, [사용자 에이전트](./codex/agents/)와
-[Blastoise 펫](./codex/pets/blastoise/)을 담았습니다. 사용자 에이전트의 `combo/...` 모델 선택자는
-다른 기기에서 사용 가능한 모델로 조정해야 합니다. 플러그인 설치 대상은
+[Blastoise 펫](./codex/pets/blastoise/)을 담았습니다. 사용자 에이전트는 Magpie의
+`group/...` 모델 ID를 사용하므로 대상 기기에도 해당 그룹을 구성해야 합니다. 플러그인 설치 대상은
 [가이드](./codex/PLUGINS.md)에 정리했습니다.
 [Superpowers 호환성 문서](./docs/SUPERPOWERS.md)에 검토한 워크플로 버전과
-Codex·OpenCode 에이전트의 OpenCodex combo 연결을 기록했습니다.
+Codex·OpenCode 에이전트의 Magpie 역할 그룹 연결을 기록했습니다.
 [프롬프트](./codex/prompts/)에는 develop 통합, 계획 작성, Task 실행 지침을 담았습니다.
 [start-build](./codex/prompts/start-build.md)는 subagent 구현,
 [start-build-native](./codex/prompts/start-build-native.md)는 현재 세션의 직접 구현과 최종 브랜치 리뷰에 사용합니다.
@@ -35,15 +35,6 @@ Codex·OpenCode 에이전트의 OpenCodex combo 연결을 기록했습니다.
 사용 환경에 맞는 파일을 검토한 뒤 `~/.codex/`에 복사해 사용하세요.
 원본 `config.toml`의 기기 경로, 프로젝트 신뢰 설정, provider 및 MCP 연결,
 권한 설정은 제외했습니다.
-
-## [OpenCodex 설정](./opencodex/README.md)
-
-`opencodex/`에는 [OpenCodex](https://github.com/lidge-jun/opencodex)의 공개 가능한
-환경설정, 모델 선택, 기본 subagent용 3개 `jev` 조합(`default`, `explorer`, `worker`)과
-6개 `sp-*` 역할용 `jev` 모델 조합을 담았습니다.
-[`config.public.json`](./opencodex/config.public.json)은 부분 설정이므로,
-사용 환경에 맞게 검토한 항목만 기존 OpenCodex 설정에 적용하세요.
-제공자 연결과 인증 방식, 인증정보, 계정 상태, 런타임 데이터는 제외했습니다.
 
 ## [Magpie 라우팅](./magpie/README.md)
 

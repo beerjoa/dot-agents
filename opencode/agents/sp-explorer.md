@@ -1,7 +1,7 @@
 ---
 description: Fast read-only codebase explorer for locating files, tracing symbols, identifying conventions, and gathering minimal context for Superpowers agents.
 mode: subagent
-model: combo/sp-explorer
+model: magpie/group/sp-explorer
 reasoningEffort: high
 variant: high
 temperature: 0.1

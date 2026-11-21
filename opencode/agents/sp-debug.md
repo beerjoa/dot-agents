@@ -1,7 +1,7 @@
 ---
 description: Superpowers systematic debugging agent for unexplained test failures, regressions, integration errors, and runtime problems.
 mode: subagent
-model: combo/sp-debug
+model: magpie/group/sp-debug
 reasoningEffort: high
 variant: high
 temperature: 0.0

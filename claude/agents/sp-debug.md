@@ -29,4 +29,4 @@ Read the controller's bounded task/fix brief and report path. Do not dispatch su
 
 Write the full report to the supplied path and append fix-round results. If no report path is supplied, return the report directly. Return under 15 lines with `Status: DONE | DONE_WITH_CONCERNS | NEEDS_CONTEXT | BLOCKED`, commits if any, one-line test result, concerns, and report path if supplied. Put blockers or missing context in the response itself; do not retry unchanged guesses.
 
-This agent runs on Magpie routing group `group/sp-debug` from its frontmatter, not the parent session's route. Do not change provider settings or use Codex-only `combo/*` model IDs. Use the tools and permissions granted by the parent session; do not bypass permission checks.
+This agent runs on Magpie routing group `group/sp-debug` from its frontmatter, not the parent session's route. Do not change provider settings. Use the tools and permissions granted by the parent session; do not bypass permission checks.

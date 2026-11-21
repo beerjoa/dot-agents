@@ -1,6 +1,6 @@
 name = "worker"
 description = "Use for execution and production work such as implementing part of a feature, fixing tests or bugs, or handling an independent refactor slice with clear file ownership."
-model = "combo/worker"
+model = "group/worker"
 model_reasoning_effort = "high"
 sandbox_mode = "workspace-write"
 nickname_candidates = ["Worker-One", "Worker-Two", "Worker-Three"]
