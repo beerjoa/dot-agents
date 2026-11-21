@@ -6,7 +6,8 @@
       "members": [
         "codex/gpt-6-luna",
         "codex/gpt-6.1-terra",
-        "opencode-go/gemini-4-argon"
+        "opencode-go/gemini-4-argon",
+        "devin/gemini-4-hydrogen"
       ],
       "routing": "order",
       "affinity": "turn",
@@ -14,7 +15,8 @@
         {
           "use": "codex/gpt-6.1-terra",
           "more": [
-            "opencode-go/gemini-4-argon"
+            "opencode-go/gemini-4-argon",
+            "devin/gemini-4-hydrogen"
           ],
           "tokens": 250000
         },
@@ -26,7 +28,8 @@
           "use": "opencode-go/gemini-4-argon",
           "more": [
             "codex/gpt-6.1-terra",
-            "codex/gpt-6-luna"
+            "codex/gpt-6-luna",
+            "devin/gemini-4-hydrogen"
           ],
           "intent": "Read-only discovery across many files: map modules and dependencies, gather references in an unfamiliar repository, or inspect images. Gather evidence rather than make hard technical decisions."
         }
@@ -131,7 +134,8 @@
         "claude/claude-opus-5-5",
         "codex/gpt-6.2-astra",
         "opencode-go/gemini-4-argon",
-        "opencode-go/muse-spark-1.3-contributor"
+        "opencode-go/muse-spark-1.3-contributor",
+        "devin/gemini-4-hydrogen"
       ],
       "routing": "order",
       "affinity": "turn",
@@ -159,7 +163,8 @@
         {
           "use": "codex/gpt-6.2-sol",
           "more": [
-            "claude/claude-sonnet-5-5"
+            "claude/claude-sonnet-5-5",
+            "devin/gemini-4-hydrogen"
           ],
           "intent": "Ordinary design, change planning, or review of correctness and requirements, without exceptional risk or premium escalation."
         },
@@ -179,13 +184,15 @@
           "use": "codex/gpt-6.2-sol",
           "intent": "Reconcile a detailed design, requirements, interfaces, and a plan, or synthesize an architectural explanation from extensive evidence. Structured consistency checking without exceptional risk.",
           "more": [
-            "claude/claude-sonnet-5-5"
+            "claude/claude-sonnet-5-5",
+            "devin/gemini-4-hydrogen"
           ]
         },
         {
           "use": "opencode-go/gemini-4-argon",
           "more": [
-            "claude/claude-sonnet-5-5"
+            "claude/claude-sonnet-5-5",
+            "devin/gemini-4-hydrogen"
           ],
           "intent": "Verify factual claims against supplied documents or repository evidence, reconcile citations, or answer evidence-sensitive questions conservatively. No final code-correctness or security sign-off."
         },

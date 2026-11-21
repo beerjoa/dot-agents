@@ -54,6 +54,12 @@ GLM-5.3, not the same model.
 The configuration files are independent partial subsets; merge selected groups
 by ID, never replace the local provider configuration with either file.
 
+Devin is optional. Gemini 4 Hydrogen is a fallback for broad discovery,
+planning, and review; SWE-2 backs up scoped implementation and debugging;
+SWE-2 Flash backs up small edits and routine tests. Existing primary routes
+and `pstack-code` are unchanged. If you do not use Devin, omit its members
+and rule alternatives. Check current pricing and allowance before enabling it.
+
 Model and provider names in routing targets are included intentionally.
 Provider connections and authentication are excluded.
 
