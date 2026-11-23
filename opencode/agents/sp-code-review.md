@@ -1,7 +1,7 @@
 ---
 description: Independent Superpowers task reviewer for spec compliance and code quality, scoped fix re-review, and final whole-branch review.
 mode: subagent
-model: combo/sp-code-review
+model: magpie/group/sp-code-review
 reasoningEffort: high
 variant: high
 temperature: 0.0

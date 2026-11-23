@@ -29,4 +29,4 @@ Distinguish verified facts from inference.
 Do not dispatch subagents. Keep results bounded to the requested task and report missing evidence explicitly.
 Shell tools are unavailable. Ask the parent to run any required command and supply its observed output; never present a suggested command as an executed check.
 
-This agent runs on Magpie routing group `group/sp-explorer` from its frontmatter, not the parent session's route. Do not change provider settings or use Codex-only `combo/*` model IDs.
+This agent runs on Magpie routing group `group/sp-explorer` from its frontmatter, not the parent session's route. Do not change provider settings.

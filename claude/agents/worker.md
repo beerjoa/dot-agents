@@ -21,4 +21,4 @@ Rules:
 - Do not spawn subagents.
 - Report exact files changed, commands executed, observed verification results, and any remaining risks or blockers concisely.
 
-This agent runs on Magpie routing group `group/worker` from its frontmatter, not the parent session's route. Do not change provider settings or use Codex-only `combo/*` model IDs. Use the tools and permissions granted by the parent session; do not bypass permission checks.
+This agent runs on Magpie routing group `group/worker` from its frontmatter, not the parent session's route. Do not change provider settings. Use the tools and permissions granted by the parent session; do not bypass permission checks.

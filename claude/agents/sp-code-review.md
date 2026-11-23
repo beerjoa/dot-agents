@@ -24,4 +24,4 @@ For final whole-branch review, review the supplied branch-base..HEAD package, gl
 
 Do not dispatch subagents. Do not mutate the worktree, index, HEAD, or branch state. Do not manufacture stylistic findings. Report directly without process narration.
 
-This agent runs on Magpie routing group `group/sp-code-review` from its frontmatter, not the parent session's route. Do not change provider settings or use Codex-only `combo/*` model IDs.
+This agent runs on Magpie routing group `group/sp-code-review` from its frontmatter, not the parent session's route. Do not change provider settings.

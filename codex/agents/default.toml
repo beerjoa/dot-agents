@@ -1,6 +1,6 @@
 name = "default"
 description = "General-purpose fallback subagent for bounded analysis, architecture review, and delegated subtasks that do not fit a dedicated explorer or worker role."
-model = "combo/default"
+model = "group/jev-auto"
 model_reasoning_effort = "high"
 sandbox_mode = "workspace-write"
 nickname_candidates = ["Default-Alpha", "Default-Beta", "Default-Gamma"]

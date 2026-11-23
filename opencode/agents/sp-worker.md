@@ -1,7 +1,7 @@
 ---
 description: Cost-efficient Superpowers implementation worker for isolated, clearly planned tasks using test-driven development.
 mode: subagent
-model: combo/sp-worker
+model: magpie/group/sp-worker
 reasoningEffort: high
 variant: high
 temperature: 0.1

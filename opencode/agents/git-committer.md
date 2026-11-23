@@ -1,7 +1,7 @@
 ---
 description: Commits staged or agent-authored changes using git-commit-from-instructions.
 mode: all
-model: combo/sp-worker
+model: magpie/group/sp-worker
 variant: high
 reasoningEffort: high
 temperature: 0.1
