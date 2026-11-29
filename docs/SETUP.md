@@ -48,9 +48,8 @@ Codex CLI 0.163.0, OpenCode 1.18.33, Magpie 0.1.1603에서 확인한 절차이�
   Explore·Plan은 동명 파일의 diff를 보고 병합한다. worker·sp-*는 별도의 에이전트
   진입점이므로 pstack 역할과 합치거나 그룹을 삭제하지 않는다. 사용할 워크플로에
   해당하는 에이전트와 그룹을 함께 설치한다.
-- GPT-6.2 Sol과 Astra가 연결한 Codex 계정에서 사용 가능한지 확인한다. Go의 Extra Usage가 켜져 있으면
-  한도 소진 후에도 종량제 잔액이 쓰일 수 있다. Muse의 학습 사용 동의와 DeepSeek의
-  허용 지역은 계정에서 별도로 확인하며 자동으로 변경하지 않는다.
+- GPT-6.2 Sol과 Astra가 연결한 Codex 계정에서 사용 가능한지 확인한다. Mistral의
+  DeepSeek 사용 가능 지역과 모델 접근 권한은 계정에서 별도로 확인한다.
 - `herdr/config-gpui.local.toml`은 `~/.config/herdr/config-gpui.local.toml`에 키별로
   병합한다. 테마·배경·기존 단축키를 통째로 덮어쓰지 않는다. 이 파일은 GPUI용이며
   `herdr-app`은 읽지 않는다.
@@ -76,7 +75,7 @@ DB를 복사하지 않으며 키 값을 채팅, Git, 명령 로그나 검증 보
 | --- | --- |
 | OpenAI / ChatGPT | Codex와 Magpie의 계정 연결 절차에 따라 인증한다. 구독 로그인과 플랫폼 API 과금을 혼동하지 않는다. |
 | Anthropic | Magpie에서 사용할 Claude 계정을 연결하고 그룹에 지정된 모델에 접근할 수 있는지 확인한다. |
-| OpenCode Go | Go 계정/API 키를 로컬로 연결한다. Magpie의 `opencode-go/*`는 유료 Go 사용량을 소비한다. |
+| Mistral | Mistral 계정을 연결하고 Large 4, DeepSeek Flash, GLM 모델을 사용할 수 있는지 확인한다. |
 | TypeSafe Jev | Magpie에서 그룹의 Jev 분류기를 사용하려면 [TypeSafe](https://typesafe.ai/) 키를 `TYPESAFE_API_KEY`로 전달하거나 사용 중인 Magpie의 계정 연결 절차로 등록한다. |
 | Context7 MCP | `CONTEXT7_API_KEY`를 OpenCode 프로세스에 전달한다. Codex 연결은 해당 PC의 MCP/플러그인 방식으로 별도 구성한다. |
 | Notion MCP | 선택한 경우 `NOTION_TOKEN`을 전달하고 필요한 페이지 접근만 연결한다. 미사용이면 이 MCP를 비활성화한다. 로컬 명령 실행에는 Node/npx가 필요하다. |
