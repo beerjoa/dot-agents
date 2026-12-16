@@ -87,7 +87,8 @@
         {
           "use": "claude/claude-sonnet-5-5",
           "more": [
-            "codex/gpt-6.2-sol"
+            "codex/gpt-6.2-sol",
+            "devin/swe-2-1"
           ],
           "intent": "Complex tool-heavy implementation and integration: coordinate builds, tests, and repeated repairs across interacting components. The main challenge is executing and checking a difficult terminal workflow, beyond a well-specified bounded patch."
         },
@@ -101,7 +102,8 @@
         {
           "use": "mistral/deepseek-v4-1-flash-1017",
           "more": [
-            "codex/gpt-6.1-terra"
+            "codex/gpt-6.1-terra",
+            "devin/swe-2-1"
           ],
           "intent": "A bounded feature or bug fix with explicit requirements and a known approach. Implement a focused patch economically without difficult architecture or root-cause analysis."
         },
@@ -152,7 +154,8 @@
         "claude/claude-opus-5-5",
         "codex/gpt-6.2-astra",
         "mistral/mistral-large-4",
-        "devin/gemini-4-hydrogen"
+        "devin/gemini-4-hydrogen",
+        "devin/gemini-4-neon"
       ],
       "routing": "order",
       "affinity": "turn",
@@ -184,7 +187,7 @@
           "use": "codex/gpt-6.2-sol",
           "more": [
             "claude/claude-sonnet-5-5",
-            "devin/gemini-4-hydrogen"
+            "devin/gemini-4-neon"
           ],
           "intent": "Ordinary design, change planning, or review of correctness and requirements, without exceptional risk or premium escalation."
         },
@@ -203,7 +206,7 @@
           "use": "codex/gpt-6.2-sol",
           "more": [
             "claude/claude-sonnet-5-5",
-            "devin/gemini-4-hydrogen"
+            "devin/gemini-4-neon"
           ],
           "intent": "Reconcile a detailed design, requirements, interfaces, and a plan, or synthesize an architectural explanation from extensive evidence. Structured consistency checking without exceptional risk."
         },
