@@ -9,10 +9,7 @@
         "codex/gpt-6.1-terra",
         "claude/claude-haiku-5-5",
         "codex/gpt-6-luna",
-        "opencode-go/claude-haiku-5-5",
-        "opencode-go/gpt-6-luna",
         "mistral/mistral-large-4",
-        "opencode-go/muse-spark-1.3-contributor",
         "devin/gemini-4-hydrogen"
       ],
       "routing": "order",
@@ -20,39 +17,45 @@
       "rules": [
         {
           "use": "codex/gpt-6.2-sol",
+          "more": [
+            "claude/claude-sonnet-5-5"
+          ],
           "tokens": 250000
         },
         {
           "use": "codex/gpt-6.2-sol",
+          "more": [
+            "claude/claude-sonnet-5-5"
+          ],
           "intent": "Nontrivial code implementation, debugging, code correctness review, or difficult technical problem solving. The deliverable is reliable working code, rather than documentation or a plan."
         },
         {
           "use": "codex/gpt-6.2-sol",
-          "intent": "Read and analyze many files, trace architecture or dependencies, compare evidence, or answer fact-sensitive technical questions. Primarily analysis, rather than implementing code.",
           "more": [
             "claude/claude-sonnet-5-5",
             "codex/gpt-6.1-terra",
             "devin/gemini-4-hydrogen"
-          ]
+          ],
+          "intent": "Read and analyze many files, trace architecture or dependencies, compare evidence, or answer fact-sensitive technical questions. Primarily analysis, rather than implementing code."
         },
         {
           "use": "codex/gpt-6.2-sol",
-          "intent": "Design a solution, plan a multi-step project, organize an agent workflow, or weigh architecture tradeoffs before coding. The requested deliverable is a design or plan.",
           "more": [
             "claude/claude-sonnet-5-5",
             "codex/gpt-6.1-terra",
             "devin/gemini-4-hydrogen"
-          ]
+          ],
+          "intent": "Design a solution, plan a multi-step project, organize an agent workflow, or weigh architecture tradeoffs before coding. The requested deliverable is a design or plan."
         },
         {
-          "use": "mistral/mistral-large-4",
+          "use": "claude/claude-haiku-5-5",
           "more": [
-            "claude/claude-haiku-5-5"
+            "mistral/mistral-large-4"
           ],
           "intent": "A brief low-risk transformation of supplied text: summarize a short passage, translate a short text, or extract literal information from a supplied screenshot. No code implementation, engineering plan, external research, or fact-critical judgment."
         },
         {
-          "use": "opencode-go/muse-spark-1.3-contributor",
+          "use": "mistral/mistral-large-4",
           "more": [
             "claude/claude-haiku-5-5"
           ],
@@ -75,12 +78,12 @@
         "codex/gpt-6.1-terra",
         "mistral/deepseek-v4-1-flash-1017",
         "mistral/zai-glm-5-3",
-        "opencode-go/glm-5.3-flash",
-        "opencode-go/mimo-v2.6-pro",
+        "mistral/zai-glm-5-3-flash",
         "claude/claude-haiku-5-5",
         "codex/gpt-6-luna",
         "devin/swe-2-flash",
-        "devin/swe-2"
+        "devin/swe-2-1",
+        "claude/claude-sonnet-5-5"
       ],
       "routing": "order",
       "affinity": "turn",
@@ -103,19 +106,24 @@
         },
         {
           "use": "codex/gpt-6.1-terra",
+          "more": [
+            "claude/claude-sonnet-5-5"
+          ],
           "intent": "Standard Codex-native patch workflows: apply_patch edits and multi-step patch-and-test loops."
         },
         {
           "use": "mistral/deepseek-v4-1-flash-1017",
           "more": [
-            "devin/swe-2"
+            "codex/gpt-6.1-terra",
+            "devin/swe-2-1"
           ],
           "intent": "Well-specified feature implementation with clear requirements, where speed matters."
         },
         {
           "use": "mistral/zai-glm-5-3",
           "more": [
-            "opencode-go/glm-5.3-flash",
+            "devin/swe-2-1",
+            "mistral/zai-glm-5-3-flash",
             "claude/claude-haiku-5-5"
           ],
           "intent": "A well-specified implementation dominated by standard shell commands, test runs, and repairing a bounded patch against explicit acceptance criteria. No difficult architecture, concurrency, or root-cause analysis."
@@ -135,7 +143,10 @@
           "intent": "Config files, scripts, renames, or other straightforward small mechanical edits."
         },
         {
-          "use": "opencode-go/mimo-v2.6-pro",
+          "use": "mistral/deepseek-v4-1-flash-1017",
+          "more": [
+            "codex/gpt-6.1-terra"
+          ],
           "intent": "A self-contained low-risk coding helper with explicit inputs and outputs and a known approach. Favor low token cost, without complex algorithms or architecture decisions."
         }
       ],
@@ -150,13 +161,12 @@
         "codex/gpt-6.2-sol",
         "mistral/deepseek-v4-1-flash-1017",
         "mistral/zai-glm-5-3",
-        "opencode-go/glm-5.3-flash",
-        "opencode-go/mimo-v2.6-pro",
+        "mistral/zai-glm-5-3-flash",
         "claude/claude-haiku-5-5",
         "codex/gpt-6-luna",
-        "opencode-go/mimo-v2.6-flash",
         "devin/swe-2-flash",
-        "devin/swe-2"
+        "devin/swe-2-1",
+        "claude/claude-sonnet-5-5"
       ],
       "routing": "order",
       "affinity": "turn",
@@ -171,30 +181,38 @@
         },
         {
           "use": "codex/gpt-6.1-terra",
+          "more": [
+            "claude/claude-sonnet-5-5"
+          ],
           "intent": "Native patch-and-test implementation: apply_patch edits and multi-step test workflows."
         },
         {
           "use": "codex/gpt-6.2-sol",
-          "intent": "Logic-heavy implementation: complex algorithms or intricate code paths with tests.",
           "more": [
             "codex/gpt-6.1-terra"
-          ]
+          ],
+          "intent": "Logic-heavy implementation: complex algorithms or intricate code paths with tests."
         },
         {
-          "use": "opencode-go/mimo-v2.6-pro",
+          "use": "mistral/deepseek-v4-1-flash-1017",
+          "more": [
+            "codex/gpt-6.1-terra"
+          ],
           "intent": "A self-contained low-risk coding helper with explicit inputs and outputs and a known approach. Favor low token cost, without complex algorithms or architecture decisions."
         },
         {
           "use": "mistral/deepseek-v4-1-flash-1017",
           "more": [
-            "devin/swe-2"
+            "codex/gpt-6.1-terra",
+            "devin/swe-2-1"
           ],
           "intent": "Bounded feature or test implementation with clear scope, where speed matters."
         },
         {
           "use": "mistral/zai-glm-5-3",
           "more": [
-            "opencode-go/glm-5.3-flash",
+            "devin/swe-2-1",
+            "mistral/zai-glm-5-3-flash",
             "claude/claude-haiku-5-5"
           ],
           "intent": "A well-specified task dominated by conventional shell commands, test runs, and repairing a bounded patch against explicit acceptance criteria. No complex algorithms or high-risk design."
@@ -226,14 +244,14 @@
         "codex/gpt-6.1-terra",
         "mistral/deepseek-v4-1-flash-1017",
         "claude/claude-haiku-5-5",
-        "codex/gpt-6.2-astra",
-        "devin/swe-2"
+        "codex/gpt-6.3-astra",
+        "devin/swe-2-1"
       ],
       "routing": "order",
       "affinity": "turn",
       "rules": [
         {
-          "use": "codex/gpt-6.2-astra",
+          "use": "codex/gpt-6.3-astra",
           "more": [
             "codex/gpt-6.2-sol",
             "claude/claude-sonnet-5-5"
@@ -255,7 +273,7 @@
         {
           "use": "mistral/deepseek-v4-1-flash-1017",
           "more": [
-            "devin/swe-2"
+            "devin/swe-2-1"
           ],
           "intent": "Multi-file feature implementation with clear scope, where speed matters."
         },
@@ -336,14 +354,14 @@
         "codex/gpt-6.1-terra",
         "mistral/deepseek-v4-1-flash-1017",
         "claude/claude-haiku-5-5",
-        "codex/gpt-6.2-astra",
-        "devin/swe-2"
+        "codex/gpt-6.3-astra",
+        "devin/swe-2-1"
       ],
       "routing": "order",
       "affinity": "turn",
       "rules": [
         {
-          "use": "codex/gpt-6.2-astra",
+          "use": "codex/gpt-6.3-astra",
           "more": [
             "codex/gpt-6.2-sol",
             "claude/claude-sonnet-5-5"
@@ -368,7 +386,10 @@
         },
         {
           "use": "mistral/deepseek-v4-1-flash-1017",
-          "intent": "A bounded reproducible failure with a supplied trace and a known investigation approach. Local data-flow debugging, without speculative root-cause claims across a large unfamiliar system."
+          "intent": "A bounded reproducible failure with a supplied trace and a known investigation approach. Local data-flow debugging, without speculative root-cause claims across a large unfamiliar system.",
+          "more": [
+            "devin/swe-2-1"
+          ]
         },
         {
           "use": "claude/claude-haiku-5-5",
@@ -377,7 +398,7 @@
         {
           "use": "claude/claude-haiku-5-5",
           "more": [
-            "devin/swe-2"
+            "devin/swe-2-1"
           ],
           "intent": "Localized unit test failures."
         }
@@ -392,10 +413,8 @@
         "claude/claude-haiku-5-5",
         "mistral/deepseek-v4-1-flash-1017",
         "codex/gpt-6.1-terra",
-        "opencode-go/mimo-v2.6-pro",
         "codex/gpt-6-luna",
         "mistral/mistral-large-4",
-        "opencode-go/gemini-4-argon",
         "devin/gemini-4-hydrogen"
       ],
       "routing": "order",
@@ -403,6 +422,9 @@
       "rules": [
         {
           "use": "codex/gpt-6.1-terra",
+          "more": [
+            "devin/gemini-4-hydrogen"
+          ],
           "tokens": 250000
         },
         {
@@ -413,15 +435,17 @@
           "intent": "Read-only extraction of literal information from a supplied screenshot or document, or a short summary of one supplied README or documentation page. A bounded low-risk evidence-gathering task, without broad architecture discovery or technical judgment."
         },
         {
-          "use": "claude/claude-haiku-5-5",
+          "use": "codex/gpt-6-luna",
+          "more": [
+            "claude/claude-haiku-5-5"
+          ],
           "intent": "Standard repository exploration: symbol search, file lookup, or tracing references."
         },
         {
-          "use": "opencode-go/gemini-4-argon",
+          "use": "codex/gpt-6.1-terra",
           "more": [
-            "codex/gpt-6.1-terra",
-            "mistral/deepseek-v4-1-flash-1017",
-            "devin/gemini-4-hydrogen"
+            "devin/gemini-4-hydrogen",
+            "mistral/deepseek-v4-1-flash-1017"
           ],
           "intent": "Broad read-only architecture discovery across many files: map modules and dependencies, compare supplied evidence, inspect images, or gather references in an unfamiliar repository. Avoid unsupported factual claims."
         },
@@ -442,14 +466,14 @@
         "codex/gpt-6.1-terra",
         "claude/claude-opus-5-5",
         "claude/claude-haiku-5-5",
-        "codex/gpt-6.2-astra",
+        "codex/gpt-6.3-astra",
         "devin/gemini-4-hydrogen"
       ],
       "routing": "order",
       "affinity": "turn",
       "rules": [
         {
-          "use": "codex/gpt-6.2-astra",
+          "use": "codex/gpt-6.3-astra",
           "more": [
             "claude/claude-opus-5-5",
             "codex/gpt-6.2-sol",
@@ -471,7 +495,15 @@
             "claude/claude-sonnet-5-5",
             "codex/gpt-6.1-terra"
           ],
-          "intent": "Standard spec or plan review, through complex architecture."
+          "intent": "Complex technical spec or plan review focused on architecture, cross-system tradeoffs, or intricate correctness invariants. The main task is deep technical analysis, not a routine check against requirements."
+        },
+        {
+          "use": "claude/claude-sonnet-5-5",
+          "more": [
+            "codex/gpt-6.2-sol",
+            "codex/gpt-6.1-terra"
+          ],
+          "intent": "Standard spec or implementation plan review: check coverage against supplied requirements, acceptance criteria, omissions, and testability. Excludes complex architectural or highest-risk audits."
         },
         {
           "use": "claude/claude-sonnet-5-5",
@@ -503,10 +535,8 @@
         "claude/claude-haiku-5-5",
         "mistral/deepseek-v4-1-flash-1017",
         "codex/gpt-6.1-terra",
-        "opencode-go/mimo-v2.6-pro",
         "codex/gpt-6-luna",
         "mistral/mistral-large-4",
-        "opencode-go/gemini-4-argon",
         "devin/gemini-4-hydrogen"
       ],
       "routing": "order",
@@ -514,6 +544,9 @@
       "rules": [
         {
           "use": "codex/gpt-6.1-terra",
+          "more": [
+            "devin/gemini-4-hydrogen"
+          ],
           "tokens": 250000
         },
         {
@@ -524,15 +557,17 @@
           "intent": "Read-only extraction of literal information from a supplied screenshot or document, or a short summary of one supplied README or documentation page. A bounded low-risk evidence-gathering task, without broad architecture discovery or technical judgment."
         },
         {
-          "use": "claude/claude-haiku-5-5",
+          "use": "codex/gpt-6-luna",
+          "more": [
+            "claude/claude-haiku-5-5"
+          ],
           "intent": "Standard repository exploration: symbol search, file lookup, or tracing references."
         },
         {
-          "use": "opencode-go/gemini-4-argon",
+          "use": "codex/gpt-6.1-terra",
           "more": [
-            "codex/gpt-6.1-terra",
-            "mistral/deepseek-v4-1-flash-1017",
-            "devin/gemini-4-hydrogen"
+            "devin/gemini-4-hydrogen",
+            "mistral/deepseek-v4-1-flash-1017"
           ],
           "intent": "Broad read-only architecture discovery across many files: map modules and dependencies, compare supplied evidence, inspect images, or gather references in an unfamiliar repository. Avoid unsupported factual claims."
         },
@@ -554,8 +589,9 @@
         "codex/gpt-6.1-terra",
         "claude/claude-haiku-5-5",
         "codex/gpt-6-luna",
-        "codex/gpt-6.2-astra",
-        "devin/gemini-4-hydrogen"
+        "codex/gpt-6.3-astra",
+        "devin/gemini-4-hydrogen",
+        "devin/gemini-4-neon"
       ],
       "routing": "order",
       "affinity": "turn",
@@ -569,22 +605,13 @@
           "intent": "Complex engineering, difficult technical reasoning, or nontrivial implementation. The deliverable is reliable working code or a hard technical answer."
         },
         {
-          "use": "codex/gpt-6.2-astra",
-          "intent": "Highest-stakes architecture or system design decisions with major irreversible consequences.",
+          "use": "codex/gpt-6.3-astra",
           "more": [
             "claude/claude-opus-5-5",
             "codex/gpt-6.2-sol",
             "claude/claude-sonnet-5-5"
-          ]
-        },
-        {
-          "use": "codex/gpt-6.2-sol",
-          "intent": "Complex multi-file analysis or fact-critical reasoning, where factual precision matters more than code output.",
-          "more": [
-            "claude/claude-sonnet-5-5",
-            "codex/gpt-6.1-terra",
-            "devin/gemini-4-hydrogen"
-          ]
+          ],
+          "intent": "Highest-stakes architecture or system design decisions with major irreversible consequences."
         },
         {
           "use": "codex/gpt-6.2-sol",
@@ -592,6 +619,15 @@
             "claude/claude-sonnet-5-5",
             "codex/gpt-6.1-terra",
             "devin/gemini-4-hydrogen"
+          ],
+          "intent": "Complex multi-file analysis or fact-critical reasoning, where factual precision matters more than code output."
+        },
+        {
+          "use": "codex/gpt-6.2-sol",
+          "more": [
+            "claude/claude-sonnet-5-5",
+            "codex/gpt-6.1-terra",
+            "devin/gemini-4-neon"
           ],
           "intent": "General reasoning, synthesis, or multi-step planning before acting."
         },

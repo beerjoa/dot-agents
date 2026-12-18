@@ -18,9 +18,9 @@ Superpowers is enabled alongside pstack; each keeps its own agent entry points.
 
 | Claude Code alias | Magpie group | Purpose |
 | --- | --- | --- |
-| `haiku` | `group/pstack-explore` | Luna for bounded lookup, Go Argon then Terra for broad evidence, Terra then Argon for long requests |
+| `haiku` | `group/pstack-explore` | Luna for bounded lookup, Terra for broad evidence and long requests |
 | `sonnet` | `group/pstack-code` | GPT-6.2 Sol for general implementation, Sonnet for tool-heavy integration and alternative implementations |
-| `opus` | `group/pstack-reasoning` | GPT-6.2 Sol for analysis and planning, Sonnet for second opinions, Muse for prose, Astra for exceptional cases |
+| `opus` | `group/pstack-reasoning` | GPT-6.2 Sol for analysis and planning, Sonnet for second opinions, Mistral Large 4 for prose, Astra for exceptional cases |
 
 These aliases select groups, not actual Claude model families. The main session's
 model is a separate choice and is not changed by the public subset.
@@ -31,9 +31,8 @@ Start with the [new-machine setup and safe-merge guide](../docs/SETUP.md).
 Configure Magpie and provider authentication locally, then recreate the three
 reviewed groups from [`pstack-groups.public.json`](../magpie/pstack-groups.public.json)
 with `magpie group add`, `magpie group set`, and `magpie group rule add`.
-Group members must be exposed before adding rules. In particular,
-`opencode-go/mimo-v2.6-flash` may need to be enabled in the provider's model list.
-Preserve all unrelated groups and provider settings.
+Group members must be exposed before adding rules. Preserve all unrelated groups
+and provider settings.
 
 Install pstack and Superpowers in Claude Code:
 
@@ -87,41 +86,29 @@ or `use-effort` override. Jev selects actual effort within the model's support;
 `max` is not automatically selected by the documented auto-effort ladder.
 
 GPT-6.2 Sol handles code analysis, diagnosis, implementation, technical planning,
-standard spec/plan reviews, and high-risk code review. Sonnet handles thorough
-standard code review, tool-heavy integration, and second technical opinions.
-Terra handles standard patch-and-test work. Muse handles supplied-evidence prose
-and ordinary synthesis, including longer `jev-auto` documents. Short `jev-auto`
-transformations use Mistral Large. GPT-6.2 Astra and Opus are reserved for
-exceptional risk or demonstrated difficulty.
-Argon handles broad discovery in `pstack-explore`, `explore`, and `sp-explorer`,
-with Terra as its first alternative. Argon also handles factual verification and
-long-request exploration fallback. The groups exclude Grok, Antigravity, Zen,
-and MiniMax M3.1 Flash.
+complex spec/plan review, and high-risk code review. Sonnet handles standard
+spec and code review, tool-heavy integration, and second technical opinions.
+Terra handles standard patch-and-test work. In `jev-auto`, Haiku leads short
+text transformations and Mistral Large 4 leads longer prose and summaries.
+GPT-6.3 Astra and Opus are reserved for exceptional risk or demonstrated difficulty.
+Terra handles broad discovery in `pstack-explore`, `explore`, and `sp-explorer`;
+Sonnet handles factual verification in `pstack-reasoning`. Devin Gemini 4
+Hydrogen is an optional fallback. The groups exclude OpenCode Go, Grok,
+Antigravity, Zen, and MiniMax M3.1 Flash.
 
-DeepSeek Flash runs through Mistral in every exported group; the Go DeepSeek
-route is deselected locally. Other Go candidates include GLM Flash, MiMo
-Flash/Pro, Argon, and Muse. Mistral covers Go GLM Flash failures; Mistral GLM-5.3
-terminal workflows fall back to Go GLM Flash. The latter is a lower-capability alternative,
-not an identical model. Ordered fallback covers unavailable quota and errors,
-not a configured proactive low-quota threshold.
-Check the current [Go prices, allowances, and Extra Usage setting](https://opencode.ai/v2/docs/console/go/).
-Extra Usage can charge Console credits after a Go allowance is exhausted, so a
-quota-based fallback is not a spending cap. DeepSeek requires an allowed Global
-region; Muse Contributor requires consent to endpoints that can train on requests.
-This repository does not change those account settings or grant that consent.
-Argon/Muse priority is intended to consume remaining Go allowance. Before Go
-expires, replace its primary routes and remove unavailable members and rule
-alternatives; see the [Magpie routing notes](../magpie/README.md).
+DeepSeek Flash and GLM Flash run through Mistral. GLM Flash is a lower-capability
+alternative to GLM-5.3, not an identical model. Ordered fallback handles
+unavailable quota and errors; it does not enforce a proactive spending cap.
 
 Different aliases do not guarantee different model families. A strict cross-family
 Arena judge requires checking the actual served routes, not just their alias names.
-Mixed-group fallback can eventually select Muse even after a technical request's
-preferred candidates fail. Do not treat that as a high-risk review passing; inspect
-the route and report unavailable capability when appropriate.
+Mixed-group fallback can eventually select a prose-oriented model even after a
+technical request's preferred candidates fail. Do not treat that as a high-risk
+review passing; inspect the route and report unavailable capability when appropriate.
 
 ## Local dependencies and verification
 
-Enable GPT-6.2 Sol and Astra in the connected Codex account before applying the
+Enable GPT-6.2 Sol and GPT-6.3 Astra in the connected Codex account before applying the
 groups.
 
 Check saved groups with `magpie group <id>` and plugin activation with

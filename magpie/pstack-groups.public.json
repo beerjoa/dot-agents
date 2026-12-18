@@ -6,8 +6,8 @@
       "members": [
         "codex/gpt-6-luna",
         "codex/gpt-6.1-terra",
-        "opencode-go/gemini-4-argon",
-        "devin/gemini-4-hydrogen"
+        "devin/gemini-4-hydrogen",
+        "claude/claude-haiku-5-5"
       ],
       "routing": "order",
       "affinity": "turn",
@@ -15,21 +15,22 @@
         {
           "use": "codex/gpt-6.1-terra",
           "more": [
-            "opencode-go/gemini-4-argon",
             "devin/gemini-4-hydrogen"
           ],
           "tokens": 250000
         },
         {
           "use": "codex/gpt-6-luna",
+          "more": [
+            "claude/claude-haiku-5-5"
+          ],
           "intent": "Read-only file or symbol lookup, locating tests, tracing a bounded call path, or a straightforward factual query. Return concise evidence, not implementation or design decisions."
         },
         {
-          "use": "opencode-go/gemini-4-argon",
+          "use": "codex/gpt-6.1-terra",
           "more": [
-            "codex/gpt-6.1-terra",
-            "codex/gpt-6-luna",
-            "devin/gemini-4-hydrogen"
+            "devin/gemini-4-hydrogen",
+            "codex/gpt-6-luna"
           ],
           "intent": "Read-only discovery across many files: map modules and dependencies, gather references in an unfamiliar repository, or inspect images. Gather evidence rather than make hard technical decisions."
         }
@@ -47,11 +48,9 @@
         "claude/claude-haiku-5-5",
         "mistral/deepseek-v4-1-flash-1017",
         "mistral/zai-glm-5-3",
-        "opencode-go/glm-5.3-flash",
         "mistral/zai-glm-5-3-flash",
-        "opencode-go/mimo-v2.6-flash",
-        "opencode-go/mimo-v2.6-pro",
-        "codex/gpt-6.1-terra"
+        "codex/gpt-6.1-terra",
+        "devin/swe-2-1"
       ],
       "routing": "order",
       "affinity": "turn",
@@ -72,6 +71,9 @@
         },
         {
           "use": "codex/gpt-6.2-sol",
+          "more": [
+            "claude/claude-sonnet-5-5"
+          ],
           "intent": "General-purpose nontrivial implementation or debugging involving state, multiple interfaces, unclear causes, or interacting files. Reliable working code matters more than minimizing cost."
         },
         {
@@ -84,16 +86,32 @@
         },
         {
           "use": "claude/claude-sonnet-5-5",
+          "more": [
+            "codex/gpt-6.2-sol",
+            "devin/swe-2-1"
+          ],
           "intent": "Complex tool-heavy implementation and integration: coordinate builds, tests, and repeated repairs across interacting components. The main challenge is executing and checking a difficult terminal workflow, beyond a well-specified bounded patch."
         },
         {
+          "use": "codex/gpt-6.1-terra",
+          "more": [
+            "claude/claude-sonnet-5-5"
+          ],
+          "intent": "Standard Codex-native patch-and-test workflow: apply_patch edits and routine multi-step test runs against clear acceptance criteria. Not complex integration, an independent second implementation, or difficult diagnosis."
+        },
+        {
           "use": "mistral/deepseek-v4-1-flash-1017",
+          "more": [
+            "codex/gpt-6.1-terra",
+            "devin/swe-2-1"
+          ],
           "intent": "A bounded feature or bug fix with explicit requirements and a known approach. Implement a focused patch economically without difficult architecture or root-cause analysis."
         },
         {
           "use": "mistral/zai-glm-5-3",
           "more": [
-            "opencode-go/glm-5.3-flash"
+            "devin/swe-2-1",
+            "mistral/zai-glm-5-3-flash"
           ],
           "intent": "A well-specified implementation whose main work is running shell commands, tests, inspecting failures, and repairing a bounded patch. Conventional terminal execution with clear acceptance criteria, without difficult architecture or root-cause analysis."
         },
@@ -105,19 +123,21 @@
           "intent": "Routine test implementation or conventional validation logic requiring correct behavior and meaningful assertions. Clear requirements with some reasoning, beyond mechanical repetitive edits."
         },
         {
-          "use": "opencode-go/glm-5.3-flash",
+          "use": "mistral/zai-glm-5-3-flash",
           "more": [
-            "mistral/zai-glm-5-3-flash",
             "mistral/zai-glm-5-3"
           ],
           "intent": "Repetitive precise code changes following an explicit template, enumerated validation rules, or an existing test pattern. Mechanical conventional implementation with fully specified expected results."
         },
         {
-          "use": "opencode-go/mimo-v2.6-flash",
+          "use": "mistral/zai-glm-5-3-flash",
           "intent": "A small straightforward script, configuration edit, rename, or mechanical one-location change requiring little analysis. Optimize for low cost."
         },
         {
-          "use": "opencode-go/mimo-v2.6-pro",
+          "use": "mistral/deepseek-v4-1-flash-1017",
+          "more": [
+            "codex/gpt-6.1-terra"
+          ],
           "intent": "A self-contained coding helper with explicit inputs and outputs where low token and cache cost matter more than latency. No high-risk design, difficult debugging, or final review."
         }
       ],
@@ -132,16 +152,16 @@
         "codex/gpt-6.2-sol",
         "claude/claude-sonnet-5-5",
         "claude/claude-opus-5-5",
-        "codex/gpt-6.2-astra",
-        "opencode-go/gemini-4-argon",
-        "opencode-go/muse-spark-1.3-contributor",
-        "devin/gemini-4-hydrogen"
+        "codex/gpt-6.3-astra",
+        "mistral/mistral-large-4",
+        "devin/gemini-4-hydrogen",
+        "devin/gemini-4-neon"
       ],
       "routing": "order",
       "affinity": "turn",
       "rules": [
         {
-          "use": "codex/gpt-6.2-astra",
+          "use": "codex/gpt-6.3-astra",
           "more": [
             "claude/claude-opus-5-5",
             "codex/gpt-6.2-sol",
@@ -158,46 +178,47 @@
         },
         {
           "use": "codex/gpt-6.2-sol",
+          "more": [
+            "claude/claude-sonnet-5-5"
+          ],
           "intent": "Default technical judgment: analyze code, diagnose bugs, or compare tradeoffs. Ordinary analysis belongs here, without premium escalation."
         },
         {
           "use": "codex/gpt-6.2-sol",
           "more": [
             "claude/claude-sonnet-5-5",
-            "devin/gemini-4-hydrogen"
+            "devin/gemini-4-neon"
           ],
           "intent": "Ordinary design, change planning, or review of correctness and requirements, without exceptional risk or premium escalation."
         },
         {
-          "use": "opencode-go/muse-spark-1.3-contributor",
+          "use": "mistral/mistral-large-4",
           "intent": "Write, translate, summarize, or organize prose using supplied evidence. General text synthesis without difficult code reasoning, high-risk technical decisions, or final correctness/security sign-off."
         },
         {
           "use": "claude/claude-sonnet-5-5",
-          "intent": "An explicitly independent technical perspective, adversarial critique, alternative root-cause hypothesis, or comparison of competing approaches after an earlier analysis.",
           "more": [
-            "opencode-go/gemini-4-argon",
             "codex/gpt-6.2-sol"
-          ]
+          ],
+          "intent": "An explicitly independent technical perspective, adversarial critique, alternative root-cause hypothesis, or comparison of competing approaches after an earlier analysis."
         },
         {
           "use": "codex/gpt-6.2-sol",
-          "intent": "Reconcile a detailed design, requirements, interfaces, and a plan, or synthesize an architectural explanation from extensive evidence. Structured consistency checking without exceptional risk.",
           "more": [
             "claude/claude-sonnet-5-5",
-            "devin/gemini-4-hydrogen"
-          ]
+            "devin/gemini-4-neon"
+          ],
+          "intent": "Reconcile a detailed design, requirements, interfaces, and a plan, or synthesize an architectural explanation from extensive evidence. Structured consistency checking without exceptional risk."
         },
         {
-          "use": "opencode-go/gemini-4-argon",
+          "use": "claude/claude-sonnet-5-5",
           "more": [
-            "claude/claude-sonnet-5-5",
             "devin/gemini-4-hydrogen"
           ],
           "intent": "Verify factual claims against supplied documents or repository evidence, reconcile citations, or answer evidence-sensitive questions conservatively. No final code-correctness or security sign-off."
         },
         {
-          "use": "codex/gpt-6.2-astra",
+          "use": "codex/gpt-6.3-astra",
           "more": [
             "codex/gpt-6.2-sol",
             "claude/claude-opus-5-5"
