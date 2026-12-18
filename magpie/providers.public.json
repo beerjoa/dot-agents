@@ -244,14 +244,14 @@
         "codex/gpt-6.1-terra",
         "mistral/deepseek-v4-1-flash-1017",
         "claude/claude-haiku-5-5",
-        "codex/gpt-6.2-astra",
+        "codex/gpt-6.3-astra",
         "devin/swe-2-1"
       ],
       "routing": "order",
       "affinity": "turn",
       "rules": [
         {
-          "use": "codex/gpt-6.2-astra",
+          "use": "codex/gpt-6.3-astra",
           "more": [
             "codex/gpt-6.2-sol",
             "claude/claude-sonnet-5-5"
@@ -354,14 +354,14 @@
         "codex/gpt-6.1-terra",
         "mistral/deepseek-v4-1-flash-1017",
         "claude/claude-haiku-5-5",
-        "codex/gpt-6.2-astra",
+        "codex/gpt-6.3-astra",
         "devin/swe-2-1"
       ],
       "routing": "order",
       "affinity": "turn",
       "rules": [
         {
-          "use": "codex/gpt-6.2-astra",
+          "use": "codex/gpt-6.3-astra",
           "more": [
             "codex/gpt-6.2-sol",
             "claude/claude-sonnet-5-5"
@@ -466,14 +466,14 @@
         "codex/gpt-6.1-terra",
         "claude/claude-opus-5-5",
         "claude/claude-haiku-5-5",
-        "codex/gpt-6.2-astra",
+        "codex/gpt-6.3-astra",
         "devin/gemini-4-hydrogen"
       ],
       "routing": "order",
       "affinity": "turn",
       "rules": [
         {
-          "use": "codex/gpt-6.2-astra",
+          "use": "codex/gpt-6.3-astra",
           "more": [
             "claude/claude-opus-5-5",
             "codex/gpt-6.2-sol",
@@ -589,7 +589,7 @@
         "codex/gpt-6.1-terra",
         "claude/claude-haiku-5-5",
         "codex/gpt-6-luna",
-        "codex/gpt-6.2-astra",
+        "codex/gpt-6.3-astra",
         "devin/gemini-4-hydrogen",
         "devin/gemini-4-neon"
       ],
@@ -605,7 +605,7 @@
           "intent": "Complex engineering, difficult technical reasoning, or nontrivial implementation. The deliverable is reliable working code or a hard technical answer."
         },
         {
-          "use": "codex/gpt-6.2-astra",
+          "use": "codex/gpt-6.3-astra",
           "more": [
             "claude/claude-opus-5-5",
             "codex/gpt-6.2-sol",

@@ -28,7 +28,7 @@ Jev-routed groups for [Claude Code with pstack](../claude/README.md):
   through Haiku, Mistral DeepSeek Flash, and GLM.
 - `pstack-reasoning`: GPT-6.2 Sol for technical analysis, diagnosis, and ordinary
   planning, Sonnet for a second technical perspective and factual checking, and
-  Mistral Large 4 for prose. Exceptional cases use GPT-6.2 Astra, with Opus
+  Mistral Large 4 for prose. Exceptional cases use GPT-6.3 Astra, with Opus
   among the alternatives.
 
 All three advertise a 350k context and use automatic Jev effort, ordered fallback,
@@ -39,7 +39,7 @@ read-only discovery in `explore` and `sp-explorer`.
 
 Sol 6.2 handles complex spec/plan reviews, technical planning, high-risk code
 review, diagnosis, and implementation. Sonnet handles standard spec and code
-review. Astra 6.2 handles exceptional implementation, debugging, and reasoning
+review. Astra 6.3 handles exceptional implementation, debugging, and reasoning
 cases. `jev-auto` uses Haiku first for short text transformations and Mistral
 Large 4 first for longer prose and summaries.
 

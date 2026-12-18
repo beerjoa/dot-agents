@@ -90,7 +90,7 @@ complex spec/plan review, and high-risk code review. Sonnet handles standard
 spec and code review, tool-heavy integration, and second technical opinions.
 Terra handles standard patch-and-test work. In `jev-auto`, Haiku leads short
 text transformations and Mistral Large 4 leads longer prose and summaries.
-GPT-6.2 Astra and Opus are reserved for exceptional risk or demonstrated difficulty.
+GPT-6.3 Astra and Opus are reserved for exceptional risk or demonstrated difficulty.
 Terra handles broad discovery in `pstack-explore`, `explore`, and `sp-explorer`;
 Sonnet handles factual verification in `pstack-reasoning`. Devin Gemini 4
 Hydrogen is an optional fallback. The groups exclude OpenCode Go, Grok,
@@ -108,7 +108,7 @@ review passing; inspect the route and report unavailable capability when appropr
 
 ## Local dependencies and verification
 
-Enable GPT-6.2 Sol and Astra in the connected Codex account before applying the
+Enable GPT-6.2 Sol and GPT-6.3 Astra in the connected Codex account before applying the
 groups.
 
 Check saved groups with `magpie group <id>` and plugin activation with
