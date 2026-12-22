@@ -31,8 +31,8 @@ Jev-routed groups for [Claude Code with pstack](../claude/README.md):
   Mistral Large 4 for prose. Exceptional cases use GPT-6.3 Astra, with Opus
   among the alternatives.
 
-All three advertise a 350k context and use automatic Jev effort, ordered fallback,
-and affinity within a turn.
+All three advertise a 350k context, use automatic Jev effort, select available
+quota with smart routing, and keep affinity within a turn.
 No member effort is pinned. The exported groups exclude OpenCode Go, Grok,
 Antigravity, OpenCode Zen, and MiniMax M3.1 Flash. Terra also handles broad
 read-only discovery in `explore` and `sp-explorer`.
@@ -43,7 +43,7 @@ review. Astra 6.3 handles exceptional implementation, debugging, and reasoning
 cases. `jev-auto` uses Haiku first for short text transformations and Mistral
 Large 4 first for longer prose and summaries.
 
-All DeepSeek Flash and GLM Flash group routes use Mistral. Ordered alternatives
+All DeepSeek Flash and GLM Flash group routes use Mistral. Rule alternatives
 provide coverage when a provider has no ready quota or fails; they do not
 configure a proactive low-quota threshold. GLM Flash is a lower-capability
 alternative to GLM-5.3, not the same model.
@@ -51,25 +51,15 @@ alternative to GLM-5.3, not the same model.
 The configuration files are independent partial subsets; merge selected groups
 by ID, never replace the local provider configuration with either file.
 
-Devin is optional. Gemini 4 Hydrogen remains a fallback for broad discovery
-and evidence checking; Gemini 4 Neon is the Devin fallback for design and
-planning in `pstack-reasoning` and `plan`. SWE-2.1 backs up scoped patches,
-reproducible bugs, and terminal-heavy implementation, including the
-`pstack-code`, `worker`, and `sp-worker` terminal routes. SWE-2 Flash backs up
-small edits and routine tests. Devin is not a primary route. If you do not use
-Devin, omit its members and rule alternatives. Check current pricing and
-allowance before enabling it.
+Devin is not included in this public routing set because its subscription was
+canceled. Re-add its members and rule alternatives only after confirming an
+active subscription and current allowance.
 
 Benchmark basis (2026-12-16): [Artificial Analysis](https://artificialanalysis.ai/models)
-Intelligence Index v5.0.2 reports Neon 62 (xhigh), Hydrogen 54 (xhigh),
-Opus 5.5 59 (max), Sol 57 (max), and Sonnet 5.5 55 (max). These are scores
-at the stated effort settings, not measurements of Jev's auto routing.
-In [Cognition's SWE-2.1 comparison](https://cognition.com/blog/swe-2-1),
-SWE-2.1 improved over SWE-2 on FrontierCode 2.0 (41.3 vs. 24.1) and
-Terminal-Bench 4.1 (50.0 vs. 24.2), but trailed Sol (43.8 / 61.5) and
-Opus 5.5 (47.3 / 65.8). The two sources use different evaluations or
-setups; their scores are not interchangeable. Only models exposed by the
-configured Magpie providers were eligible for this update.
+Intelligence Index v5.0.2 reports Opus 5.5 59 (max), Sol 57 (max), and
+Sonnet 5.5 55 (max). These are scores at the stated effort settings, not
+measurements of Jev's auto routing. Only models exposed by the configured
+Magpie providers were eligible for this update.
 
 Model and provider names in routing targets are included intentionally.
 Provider connections and authentication are excluded.
