@@ -6,17 +6,13 @@
       "members": [
         "codex/gpt-6-luna",
         "codex/gpt-6.1-terra",
-        "devin/gemini-4-hydrogen",
         "claude/claude-haiku-5-5"
       ],
-      "routing": "order",
+      "routing": "smart",
       "affinity": "turn",
       "rules": [
         {
           "use": "codex/gpt-6.1-terra",
-          "more": [
-            "devin/gemini-4-hydrogen"
-          ],
           "tokens": 250000
         },
         {
@@ -29,7 +25,6 @@
         {
           "use": "codex/gpt-6.1-terra",
           "more": [
-            "devin/gemini-4-hydrogen",
             "codex/gpt-6-luna"
           ],
           "intent": "Read-only discovery across many files: map modules and dependencies, gather references in an unfamiliar repository, or inspect images. Gather evidence rather than make hard technical decisions."
@@ -49,10 +44,9 @@
         "mistral/deepseek-v4-1-flash-1017",
         "mistral/zai-glm-5-3",
         "mistral/zai-glm-5-3-flash",
-        "codex/gpt-6.1-terra",
-        "devin/swe-2-1"
+        "codex/gpt-6.1-terra"
       ],
-      "routing": "order",
+      "routing": "smart",
       "affinity": "turn",
       "rules": [
         {
@@ -87,8 +81,7 @@
         {
           "use": "claude/claude-sonnet-5-5",
           "more": [
-            "codex/gpt-6.2-sol",
-            "devin/swe-2-1"
+            "codex/gpt-6.2-sol"
           ],
           "intent": "Complex tool-heavy implementation and integration: coordinate builds, tests, and repeated repairs across interacting components. The main challenge is executing and checking a difficult terminal workflow, beyond a well-specified bounded patch."
         },
@@ -102,15 +95,13 @@
         {
           "use": "mistral/deepseek-v4-1-flash-1017",
           "more": [
-            "codex/gpt-6.1-terra",
-            "devin/swe-2-1"
+            "codex/gpt-6.1-terra"
           ],
           "intent": "A bounded feature or bug fix with explicit requirements and a known approach. Implement a focused patch economically without difficult architecture or root-cause analysis."
         },
         {
           "use": "mistral/zai-glm-5-3",
           "more": [
-            "devin/swe-2-1",
             "mistral/zai-glm-5-3-flash"
           ],
           "intent": "A well-specified implementation whose main work is running shell commands, tests, inspecting failures, and repairing a bounded patch. Conventional terminal execution with clear acceptance criteria, without difficult architecture or root-cause analysis."
@@ -153,11 +144,9 @@
         "claude/claude-sonnet-5-5",
         "claude/claude-opus-5-5",
         "codex/gpt-6.3-astra",
-        "mistral/mistral-large-4",
-        "devin/gemini-4-hydrogen",
-        "devin/gemini-4-neon"
+        "mistral/mistral-large-4"
       ],
-      "routing": "order",
+      "routing": "smart",
       "affinity": "turn",
       "rules": [
         {
@@ -186,8 +175,7 @@
         {
           "use": "codex/gpt-6.2-sol",
           "more": [
-            "claude/claude-sonnet-5-5",
-            "devin/gemini-4-neon"
+            "claude/claude-sonnet-5-5"
           ],
           "intent": "Ordinary design, change planning, or review of correctness and requirements, without exceptional risk or premium escalation."
         },
@@ -205,16 +193,12 @@
         {
           "use": "codex/gpt-6.2-sol",
           "more": [
-            "claude/claude-sonnet-5-5",
-            "devin/gemini-4-neon"
+            "claude/claude-sonnet-5-5"
           ],
           "intent": "Reconcile a detailed design, requirements, interfaces, and a plan, or synthesize an architectural explanation from extensive evidence. Structured consistency checking without exceptional risk."
         },
         {
           "use": "claude/claude-sonnet-5-5",
-          "more": [
-            "devin/gemini-4-hydrogen"
-          ],
           "intent": "Verify factual claims against supplied documents or repository evidence, reconcile citations, or answer evidence-sensitive questions conservatively. No final code-correctness or security sign-off."
         },
         {
