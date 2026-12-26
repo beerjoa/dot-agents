@@ -20,7 +20,7 @@ Superpowers is enabled alongside pstack; each keeps its own agent entry points.
 | --- | --- | --- |
 | `haiku` | `group/pstack-explore` | Luna for bounded lookup, Terra for broad evidence and long requests |
 | `sonnet` | `group/pstack-code` | GPT-6.2 Sol for general implementation, Sonnet for tool-heavy integration and alternative implementations |
-| `opus` | `group/pstack-reasoning` | GPT-6.2 Sol for analysis and planning, Sonnet for second opinions, Mistral Large 4 for prose, Astra for exceptional cases |
+| `opus` | `group/pstack-reasoning` | Sonnet 5.6 for analysis and planning, Opus 5.6 for exceptional risks, Astra for difficult formal reasoning, Mistral Large 4 for prose |
 
 These aliases select groups, not actual Claude model families. The main session's
 model is a separate choice and is not changed by the public subset.
@@ -85,16 +85,14 @@ other members remain fallback candidates. No member has a fixed effort suffix
 or `use-effort` override. Jev selects actual effort within the model's support;
 `max` is not automatically selected by the documented auto-effort ladder.
 
-GPT-6.2 Sol handles code analysis, diagnosis, implementation, technical planning,
-complex spec/plan review, and high-risk code review. Sonnet handles standard
-spec and code review, tool-heavy integration, and second technical opinions.
-Terra handles standard patch-and-test work. In `jev-auto`, Haiku leads short
-text transformations and Mistral Large 4 leads longer prose and summaries.
-GPT-6.3 Astra and Opus are reserved for exceptional risk or demonstrated difficulty.
-Terra handles broad discovery in `pstack-explore`, `explore`, and `sp-explorer`;
-Sonnet handles factual verification in `pstack-reasoning`. Devin Gemini 4
-Hydrogen is an optional fallback. The groups exclude OpenCode Go, Grok,
-Antigravity, Zen, and MiniMax M3.1 Flash.
+Sonnet 5.6 leads analysis, diagnosis, technical planning, and reviews.
+Opus 5.6 leads high-risk design and specification audits. Astra leads
+exceptional implementation, debugging, and formal reasoning. Sol leads
+general implementation and Terra handles standard patch-and-test work.
+Terra also handles broad discovery in the three explorer groups.
+In `jev-auto`, Haiku leads short text transformations and Mistral Large 4
+leads longer prose and summaries. The groups exclude Devin, OpenCode Go,
+Grok, Antigravity, Zen, and MiniMax M3.1 Flash.
 
 DeepSeek Flash and GLM Flash run through Mistral. GLM Flash is a lower-capability
 alternative to GLM-5.3, not an identical model. Ordered fallback handles
@@ -108,8 +106,7 @@ review passing; inspect the route and report unavailable capability when appropr
 
 ## Local dependencies and verification
 
-Enable GPT-6.2 Sol and GPT-6.3 Astra in the connected Codex account before applying the
-groups.
+Verify Claude Sonnet 5.6 and Opus 5.6 in Claude Code and GPT-6.2 Sol and GPT-6.3 Astra in Codex before applying the groups.
 
 Check saved groups with `magpie group <id>` and plugin activation with
 `claude plugin list`. Short gateway requests should verify both the requested

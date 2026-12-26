@@ -48,7 +48,8 @@ Codex CLI 0.163.0, OpenCode 1.18.33, Magpie 0.1.1603에서 확인한 절차이�
   Explore·Plan은 동명 파일의 diff를 보고 병합한다. worker·sp-*는 별도의 에이전트
   진입점이므로 pstack 역할과 합치거나 그룹을 삭제하지 않는다. 사용할 워크플로에
   해당하는 에이전트와 그룹을 함께 설치한다.
-- GPT-6.2 Sol과 GPT-6.3 Astra가 연결한 Codex 계정에서 사용 가능한지 확인한다. Mistral의
+- Claude Code에서 Sonnet 5.6과 Opus 5.6을, Codex에서 GPT-6.2 Sol과 GPT-6.3 Astra를
+  사용할 수 있는지 확인한다. Mistral의
   DeepSeek 사용 가능 지역과 모델 접근 권한은 계정에서 별도로 확인한다.
 - `herdr/config-gpui.local.toml`은 `~/.config/herdr/config-gpui.local.toml`에 키별로
   병합한다. 테마·배경·기존 단축키를 통째로 덮어쓰지 않는다. 이 파일은 GPUI용이며

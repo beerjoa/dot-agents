@@ -4,42 +4,42 @@
       "id": "jev-auto",
       "name": "Jev Auto",
       "members": [
+        "claude/claude-sonnet-5-6",
         "codex/gpt-6.2-sol",
-        "claude/claude-sonnet-5-5",
         "codex/gpt-6.1-terra",
         "claude/claude-haiku-5-5",
         "codex/gpt-6-luna",
         "mistral/mistral-large-4"
       ],
-      "routing": "smart",
+      "routing": "order",
       "affinity": "turn",
       "rules": [
         {
           "use": "codex/gpt-6.2-sol",
           "more": [
-            "claude/claude-sonnet-5-5"
+            "claude/claude-sonnet-5-6"
           ],
           "tokens": 250000
         },
         {
           "use": "codex/gpt-6.2-sol",
           "more": [
-            "claude/claude-sonnet-5-5"
+            "claude/claude-sonnet-5-6"
           ],
           "intent": "Nontrivial code implementation, debugging, code correctness review, or difficult technical problem solving. The deliverable is reliable working code, rather than documentation or a plan."
         },
         {
-          "use": "codex/gpt-6.2-sol",
+          "use": "claude/claude-sonnet-5-6",
           "more": [
-            "claude/claude-sonnet-5-5",
+            "codex/gpt-6.2-sol",
             "codex/gpt-6.1-terra"
           ],
           "intent": "Read and analyze many files, trace architecture or dependencies, compare evidence, or answer fact-sensitive technical questions. Primarily analysis, rather than implementing code."
         },
         {
-          "use": "codex/gpt-6.2-sol",
+          "use": "claude/claude-sonnet-5-6",
           "more": [
-            "claude/claude-sonnet-5-5",
+            "codex/gpt-6.2-sol",
             "codex/gpt-6.1-terra"
           ],
           "intent": "Design a solution, plan a multi-step project, organize an agent workflow, or weigh architecture tradeoffs before coding. The requested deliverable is a design or plan."
@@ -78,9 +78,9 @@
         "mistral/zai-glm-5-3-flash",
         "claude/claude-haiku-5-5",
         "codex/gpt-6-luna",
-        "claude/claude-sonnet-5-5"
+        "claude/claude-sonnet-5-6"
       ],
-      "routing": "smart",
+      "routing": "order",
       "affinity": "turn",
       "rules": [
         {
@@ -102,7 +102,7 @@
         {
           "use": "codex/gpt-6.1-terra",
           "more": [
-            "claude/claude-sonnet-5-5"
+            "claude/claude-sonnet-5-6"
           ],
           "intent": "Standard Codex-native patch workflows: apply_patch edits and multi-step patch-and-test loops."
         },
@@ -151,9 +151,9 @@
         "mistral/zai-glm-5-3-flash",
         "claude/claude-haiku-5-5",
         "codex/gpt-6-luna",
-        "claude/claude-sonnet-5-5"
+        "claude/claude-sonnet-5-6"
       ],
-      "routing": "smart",
+      "routing": "order",
       "affinity": "turn",
       "rules": [
         {
@@ -167,7 +167,7 @@
         {
           "use": "codex/gpt-6.1-terra",
           "more": [
-            "claude/claude-sonnet-5-5"
+            "claude/claude-sonnet-5-6"
           ],
           "intent": "Native patch-and-test implementation: apply_patch edits and multi-step test workflows."
         },
@@ -217,20 +217,20 @@
       "name": "Sp Worker Pro",
       "members": [
         "codex/gpt-6.2-sol",
-        "claude/claude-sonnet-5-5",
+        "claude/claude-sonnet-5-6",
         "codex/gpt-6.1-terra",
         "mistral/deepseek-v4-1-flash-1017",
         "claude/claude-haiku-5-5",
         "codex/gpt-6.3-astra"
       ],
-      "routing": "smart",
+      "routing": "order",
       "affinity": "turn",
       "rules": [
         {
           "use": "codex/gpt-6.3-astra",
           "more": [
             "codex/gpt-6.2-sol",
-            "claude/claude-sonnet-5-5"
+            "claude/claude-sonnet-5-6"
           ],
           "intent": "Exceptional implementation risk: subtle security or concurrency invariants, dangerous migrations, or a hard implementation that already defeated serious attempts. Not ordinary auth, integration, or routine debugging."
         },
@@ -251,7 +251,7 @@
           "intent": "Multi-file feature implementation with clear scope, where speed matters."
         },
         {
-          "use": "claude/claude-sonnet-5-5",
+          "use": "claude/claude-sonnet-5-6",
           "more": [
             "codex/gpt-6.2-sol",
             "codex/gpt-6.1-terra"
@@ -270,13 +270,13 @@
       "id": "sp-code-review",
       "name": "Sp Code Review",
       "members": [
+        "claude/claude-sonnet-5-6",
         "codex/gpt-6.2-sol",
-        "claude/claude-sonnet-5-5",
         "codex/gpt-6.1-terra",
         "claude/claude-haiku-5-5",
         "mistral/deepseek-v4-1-flash-1017"
       ],
-      "routing": "smart",
+      "routing": "order",
       "affinity": "turn",
       "rules": [
         {
@@ -284,11 +284,14 @@
           "tokens": 250000
         },
         {
-          "use": "codex/gpt-6.2-sol",
-          "intent": "Complex or high-risk code review: security, concurrency, or large multi-file diffs."
+          "use": "claude/claude-sonnet-5-6",
+          "intent": "Complex or high-risk code review: security, concurrency, or large multi-file diffs.",
+          "more": [
+            "codex/gpt-6.2-sol"
+          ]
         },
         {
-          "use": "claude/claude-sonnet-5-5",
+          "use": "claude/claude-sonnet-5-6",
           "more": [
             "codex/gpt-6.2-sol"
           ],
@@ -318,21 +321,21 @@
       "id": "sp-debug",
       "name": "Sp Debug",
       "members": [
+        "claude/claude-sonnet-5-6",
         "codex/gpt-6.2-sol",
-        "claude/claude-sonnet-5-5",
         "codex/gpt-6.1-terra",
         "mistral/deepseek-v4-1-flash-1017",
         "claude/claude-haiku-5-5",
         "codex/gpt-6.3-astra"
       ],
-      "routing": "smart",
+      "routing": "order",
       "affinity": "turn",
       "rules": [
         {
           "use": "codex/gpt-6.3-astra",
           "more": [
             "codex/gpt-6.2-sol",
-            "claude/claude-sonnet-5-5"
+            "claude/claude-sonnet-5-6"
           ],
           "intent": "Exceptional root-cause difficulty: conflicting security or concurrency invariants, or a subtle failure unresolved after serious prior analyses. Not ordinary debugging."
         },
@@ -341,11 +344,14 @@
           "tokens": 250000
         },
         {
-          "use": "codex/gpt-6.2-sol",
-          "intent": "Root-cause debugging: clear failures through subtle multi-module bugs."
+          "use": "claude/claude-sonnet-5-6",
+          "intent": "Root-cause debugging: clear failures through subtle multi-module bugs.",
+          "more": [
+            "codex/gpt-6.2-sol"
+          ]
         },
         {
-          "use": "claude/claude-sonnet-5-5",
+          "use": "claude/claude-sonnet-5-6",
           "intent": "Elusive root-cause analysis requiring high factual precision."
         },
         {
@@ -378,7 +384,7 @@
         "codex/gpt-6-luna",
         "mistral/mistral-large-4"
       ],
-      "routing": "smart",
+      "routing": "order",
       "affinity": "turn",
       "rules": [
         {
@@ -418,43 +424,43 @@
       "id": "sp-spec-review",
       "name": "Sp Spec Review",
       "members": [
+        "claude/claude-sonnet-5-6",
         "codex/gpt-6.2-sol",
-        "claude/claude-sonnet-5-5",
         "codex/gpt-6.1-terra",
-        "claude/claude-opus-5-5",
+        "claude/claude-opus-5-6",
         "claude/claude-haiku-5-5",
         "codex/gpt-6.3-astra"
       ],
-      "routing": "smart",
+      "routing": "order",
       "affinity": "turn",
       "rules": [
         {
-          "use": "codex/gpt-6.3-astra",
+          "use": "claude/claude-opus-5-6",
           "more": [
-            "claude/claude-opus-5-5",
+            "codex/gpt-6.3-astra",
             "codex/gpt-6.2-sol",
-            "claude/claude-sonnet-5-5"
+            "claude/claude-sonnet-5-6"
           ],
           "intent": "Hardest, highest-risk audits only: system-wide architecture, security, or concurrency specs."
         },
         {
           "use": "codex/gpt-6.2-sol",
           "more": [
-            "claude/claude-sonnet-5-5",
+            "claude/claude-sonnet-5-6",
             "codex/gpt-6.1-terra"
           ],
           "tokens": 250000
         },
         {
-          "use": "codex/gpt-6.2-sol",
+          "use": "claude/claude-sonnet-5-6",
           "more": [
-            "claude/claude-sonnet-5-5",
+            "codex/gpt-6.2-sol",
             "codex/gpt-6.1-terra"
           ],
           "intent": "Complex technical spec or plan review focused on architecture, cross-system tradeoffs, or intricate correctness invariants. The main task is deep technical analysis, not a routine check against requirements."
         },
         {
-          "use": "claude/claude-sonnet-5-5",
+          "use": "claude/claude-sonnet-5-6",
           "more": [
             "codex/gpt-6.2-sol",
             "codex/gpt-6.1-terra"
@@ -462,11 +468,11 @@
           "intent": "Standard spec or implementation plan review: check coverage against supplied requirements, acceptance criteria, omissions, and testability. Excludes complex architectural or highest-risk audits."
         },
         {
-          "use": "claude/claude-sonnet-5-5",
+          "use": "claude/claude-sonnet-5-6",
           "intent": "Broad multi-file interface and requirement consistency checks."
         },
         {
-          "use": "claude/claude-sonnet-5-5",
+          "use": "claude/claude-sonnet-5-6",
           "more": [
             "codex/gpt-6.1-terra"
           ],
@@ -490,7 +496,7 @@
         "codex/gpt-6-luna",
         "mistral/mistral-large-4"
       ],
-      "routing": "smart",
+      "routing": "order",
       "affinity": "turn",
       "rules": [
         {
@@ -530,15 +536,15 @@
       "id": "plan",
       "name": "Plan",
       "members": [
+        "claude/claude-sonnet-5-6",
         "codex/gpt-6.2-sol",
-        "claude/claude-opus-5-5",
-        "claude/claude-sonnet-5-5",
+        "claude/claude-opus-5-6",
         "codex/gpt-6.1-terra",
         "claude/claude-haiku-5-5",
         "codex/gpt-6-luna",
         "codex/gpt-6.3-astra"
       ],
-      "routing": "smart",
+      "routing": "order",
       "affinity": "turn",
       "rules": [
         {
@@ -550,26 +556,26 @@
           "intent": "Complex engineering, difficult technical reasoning, or nontrivial implementation. The deliverable is reliable working code or a hard technical answer."
         },
         {
-          "use": "codex/gpt-6.3-astra",
+          "use": "claude/claude-opus-5-6",
           "more": [
-            "claude/claude-opus-5-5",
+            "codex/gpt-6.3-astra",
             "codex/gpt-6.2-sol",
-            "claude/claude-sonnet-5-5"
+            "claude/claude-sonnet-5-6"
           ],
           "intent": "Highest-stakes architecture or system design decisions with major irreversible consequences."
         },
         {
-          "use": "codex/gpt-6.2-sol",
+          "use": "claude/claude-sonnet-5-6",
           "more": [
-            "claude/claude-sonnet-5-5",
+            "codex/gpt-6.2-sol",
             "codex/gpt-6.1-terra"
           ],
           "intent": "Complex multi-file analysis or fact-critical reasoning, where factual precision matters more than code output."
         },
         {
-          "use": "codex/gpt-6.2-sol",
+          "use": "claude/claude-sonnet-5-6",
           "more": [
-            "claude/claude-sonnet-5-5",
+            "codex/gpt-6.2-sol",
             "codex/gpt-6.1-terra"
           ],
           "intent": "General reasoning, synthesis, or multi-step planning before acting."

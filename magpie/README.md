@@ -26,22 +26,23 @@ Jev-routed groups for [Claude Code with pstack](../claude/README.md):
 - `pstack-code`: GPT-6.2 Sol for general implementation, Claude Sonnet for
   tool-heavy integration and alternative implementations, plus focused routes
   through Haiku, Mistral DeepSeek Flash, and GLM.
-- `pstack-reasoning`: GPT-6.2 Sol for technical analysis, diagnosis, and ordinary
-  planning, Sonnet for a second technical perspective and factual checking, and
-  Mistral Large 4 for prose. Exceptional cases use GPT-6.3 Astra, with Opus
-  among the alternatives.
+- `pstack-reasoning`: Sonnet 5.6 leads ordinary analysis, diagnosis, planning,
+  review, and factual checks. Opus 5.6 leads exceptional risk assessments,
+  Astra leads difficult formal reasoning, and Mistral Large 4 handles prose.
 
-All three advertise a 350k context, use automatic Jev effort, select available
-quota with smart routing, and keep affinity within a turn.
+All 13 groups use `routing: order`, automatic Jev effort, and turn affinity.
+A matching rule sets the first model and its ordered alternatives. The three
+Pstack groups advertise a 350k context.
 No member effort is pinned. The exported groups exclude OpenCode Go, Grok,
 Antigravity, OpenCode Zen, and MiniMax M3.1 Flash. Terra also handles broad
 read-only discovery in `explore` and `sp-explorer`.
 
-Sol 6.2 handles complex spec/plan reviews, technical planning, high-risk code
-review, diagnosis, and implementation. Sonnet handles standard spec and code
-review. Astra 6.3 handles exceptional implementation, debugging, and reasoning
-cases. `jev-auto` uses Haiku first for short text transformations and Mistral
-Large 4 first for longer prose and summaries.
+Sonnet 5.6 leads analysis and planning in `jev-auto`, complex spec reviews,
+high-risk code reviews, and general root-cause diagnosis. Opus 5.6 leads
+high-stakes architecture planning and the most demanding spec audits, with
+Astra 6.3 next. GPT models lead implementation and the 250k-token rules.
+`jev-auto` uses Haiku first for short text transformations and Mistral Large 4
+first for longer prose and summaries.
 
 All DeepSeek Flash and GLM Flash group routes use Mistral. Rule alternatives
 provide coverage when a provider has no ready quota or fails; they do not
@@ -51,15 +52,18 @@ alternative to GLM-5.3, not the same model.
 The configuration files are independent partial subsets; merge selected groups
 by ID, never replace the local provider configuration with either file.
 
-Devin is not included in this public routing set because its subscription was
-canceled. Re-add its members and rule alternatives only after confirming an
-active subscription and current allowance.
+The public groups exclude Devin.
 
-Benchmark basis (2026-12-16): [Artificial Analysis](https://artificialanalysis.ai/models)
-Intelligence Index v5.0.2 reports Opus 5.5 59 (max), Sol 57 (max), and
-Sonnet 5.5 55 (max). These are scores at the stated effort settings, not
-measurements of Jev's auto routing. Only models exposed by the configured
-Magpie providers were eligible for this update.
+[Artificial Analysis](https://artificialanalysis.ai/models) reported the
+following results on 2026-12-26. Costs are USD per Intelligence Index task
+at high effort. The coding scores use max effort. Jev selects effort per turn.
+
+| Model | Intelligence Index v5.1.1 (high) | Cost (high) | FrontierCode-AA 2.0 (max) | Terminal-Bench 4.1 (max) |
+| --- | ---: | ---: | ---: | ---: |
+| Claude Opus 5.6 | 59 | $2.20 | 51% | 74% |
+| GPT-6.3 Astra | 58 | $2.39 | 48% | 66% |
+| Claude Sonnet 5.6 | 54 | $1.42 | 49% | 63% |
+| GPT-6.2 Sol | 48 | $0.65 | 44% | 60% |
 
 Model and provider names in routing targets are included intentionally.
 Provider connections and authentication are excluded.

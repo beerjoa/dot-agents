@@ -27,8 +27,8 @@ interrogate reviewers: opus high, sonnet high
 ## Routing constraints
 
 - Use pstack's Claude Code adapter. Do not pass group IDs directly as the Agent tool's model argument.
-- Explore uses Codex Luna for bounded lookups and Codex Terra for broad evidence gathering and requests at or above 250k tokens. Devin Gemini 4 Hydrogen is an optional fallback. Escalate difficult causal analysis to the reasoning role.
-- GPT-6.2 Sol handles code analysis, diagnosis, technical planning, and requirements synthesis. Sonnet handles second opinions, alternative implementations, tool-heavy integration, and standard code review. Mistral Large 4 handles prose and ordinary synthesis. GPT-6.3 Astra and Opus are reserved for exceptional cases. Terra handles standard patch-and-test work.
+- Explore uses Codex Luna for bounded lookups and Codex Terra for broad evidence gathering and requests at or above 250k tokens. Escalate difficult causal analysis to the reasoning role.
+- Sonnet 5.6 leads code analysis, diagnosis, planning, reviews, alternative implementations, and tool-heavy integration. Opus 5.6 leads exceptional risk assessments. GPT-6.3 Astra leads difficult formal reasoning. GPT-6.2 Sol leads general implementation and Terra handles standard patch-and-test work. Mistral Large 4 handles prose.
 - Model-family diversity is not guaranteed by different aliases: two groups can select the same model, and each group contains multiple families.
 - Do not claim a cross-family judge ran unless the actual served models and their families are known. Skip that judge when its family requirement cannot be established.
 - Mixed-group fallback may reach any ready member, including prose-oriented models after technical members fail. A successful response is not proof that the required technical capability was available; check the served route before accepting a high-risk review.
