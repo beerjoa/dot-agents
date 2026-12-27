@@ -28,7 +28,12 @@ Jev-routed groups for [Claude Code with pstack](../claude/README.md):
   through Haiku, Mistral DeepSeek Flash, and GLM.
 - `pstack-reasoning`: Sonnet 5.6 leads ordinary analysis, diagnosis, planning,
   review, and factual checks. Opus 5.6 leads exceptional risk assessments,
-  Astra leads difficult formal reasoning, and Mistral Large 4 handles prose.
+  Astra leads difficult formal reasoning and prose tasks. For writing,
+  translation, and summarization, Jev identifies the intent and Magpie tries
+  GPT-6.3 Astra, Claude Opus 5.6, GPT-6.2 Sol, then Claude Sonnet 5.6.
+  This order comes from a blind Jev evaluation of three Korean tasks per
+  model, averaging accuracy, style, and instruction following equally.
+  The mean scores out of 4 were 3.634, 3.580, 3.567, and 3.566 respectively.
 
 All 13 groups use `routing: order`, automatic Jev effort, and turn affinity.
 A matching rule sets the first model and its ordered alternatives. The three

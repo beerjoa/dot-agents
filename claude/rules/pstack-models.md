@@ -28,7 +28,7 @@ interrogate reviewers: opus high, sonnet high
 
 - Use pstack's Claude Code adapter. Do not pass group IDs directly as the Agent tool's model argument.
 - Explore uses Codex Luna for bounded lookups and Codex Terra for broad evidence gathering and requests at or above 250k tokens. Escalate difficult causal analysis to the reasoning role.
-- Sonnet 5.6 leads code analysis, diagnosis, planning, reviews, alternative implementations, and tool-heavy integration. Opus 5.6 leads exceptional risk assessments. GPT-6.3 Astra leads difficult formal reasoning. GPT-6.2 Sol leads general implementation and Terra handles standard patch-and-test work. Mistral Large 4 handles prose.
+- Sonnet 5.6 leads code analysis, diagnosis, planning, reviews, alternative implementations, and tool-heavy integration. Opus 5.6 leads exceptional risk assessments. GPT-6.3 Astra leads difficult formal reasoning. GPT-6.2 Sol leads general implementation and Terra handles standard patch-and-test work. For writing, translation, and summarization in pstack-reasoning, Jev identifies the intent and Magpie tries GPT-6.3 Astra, Claude Opus 5.6, GPT-6.2 Sol, then Claude Sonnet 5.6.
 - Model-family diversity is not guaranteed by different aliases: two groups can select the same model, and each group contains multiple families.
 - Do not claim a cross-family judge ran unless the actual served models and their families are known. Skip that judge when its family requirement cannot be established.
 - Mixed-group fallback may reach any ready member, including prose-oriented models after technical members fail. A successful response is not proof that the required technical capability was available; check the served route before accepting a high-risk review.

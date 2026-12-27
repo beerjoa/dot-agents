@@ -20,7 +20,7 @@ Superpowers is enabled alongside pstack; each keeps its own agent entry points.
 | --- | --- | --- |
 | `haiku` | `group/pstack-explore` | Luna for bounded lookup, Terra for broad evidence and long requests |
 | `sonnet` | `group/pstack-code` | GPT-6.2 Sol for general implementation, Sonnet for tool-heavy integration and alternative implementations |
-| `opus` | `group/pstack-reasoning` | Sonnet 5.6 for analysis and planning, Opus 5.6 for exceptional risks, Astra for difficult formal reasoning, Mistral Large 4 for prose |
+| `opus` | `group/pstack-reasoning` | Sonnet 5.6 for analysis and planning, Opus 5.6 for exceptional risks, Astra for difficult formal reasoning, writing, translation, and summarization |
 
 These aliases select groups, not actual Claude model families. The main session's
 model is a separate choice and is not changed by the public subset.
